@@ -7,11 +7,11 @@
   writeShellScript,
 }: let
   pname = "amethyst-mod-manager";
-  version = "2.6.3";
+  version = "2.6.4";
 
   src = fetchurl {
     url = "https://github.com/ChrisDKN/Amethyst-Mod-Manager/releases/download/v${version}/AmethystModManager-${version}-x86_64.AppImage";
-    hash = "sha256-8XSCg8S2T+shCHLJVjuoaEpHlTarZahlYAE0BCskcV4=";
+    hash = "sha256-YM2aSr6mJNOLiP2dovbWLFb7V6tcuNl1eDKGWUOp/Io=";
   };
 
   # Upstream uses DwarFS, which appimageTools.extract does not support.

@@ -256,6 +256,7 @@ in {
   };
 
   systemd.services.homepage-dashboard.environment = {
+    HOSTNAME = "127.0.0.1";
     HOMEPAGE_FILE_SONARR_API_KEY = config.sops.secrets."homepage/sonarr_api_key".path;
     HOMEPAGE_FILE_RADARR_API_KEY = config.sops.secrets."homepage/radarr_api_key".path;
     HOMEPAGE_FILE_PROWLARR_API_KEY = config.sops.secrets."homepage/prowlarr_api_key".path;

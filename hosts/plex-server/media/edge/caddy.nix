@@ -24,6 +24,13 @@ in {
     enable = true;
     package = pkgs.callPackage ../../../../pkgs/caddy-cloudflare {};
 
+    globalConfig = ''
+      servers {
+        trusted_proxies static 127.0.0.1/32
+        client_ip_headers Cf-Connecting-Ip
+      }
+    '';
+
     extraConfig = ''
       (auth_proxy) {
         forward_auth localhost:${toString constants.authelia.port} {

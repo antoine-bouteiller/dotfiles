@@ -4,8 +4,12 @@ in {
   services.plex = {
     enable = true;
     dataDir = constants.plex.dataDir;
-    openFirewall = true;
+    openFirewall = false;
   };
+
+  networking.firewall.allowedTCPPorts = [constants.plex.port];
+
+  systemd.services.plex.serviceConfig.ReadOnlyPaths = ["${constants.paths.mediaDir}/library"];
 
   systemd.tmpfiles.rules = [
     "d '${constants.paths.mediaDir}/library'        0775 ${constants.libraryOwner.user} ${constants.libraryOwner.group} - -"

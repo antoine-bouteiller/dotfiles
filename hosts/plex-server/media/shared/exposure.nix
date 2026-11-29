@@ -59,10 +59,7 @@ in {
 
             domain = lib.mkOption {
               type = lib.types.str;
-              default =
-                if config.host == ""
-                then constants.network.domain
-                else "${config.host}.${constants.network.domain}";
+              default = "${config.host}.${constants.network.domain}";
               readOnly = true;
               description = "Computed domain for this service.";
             };

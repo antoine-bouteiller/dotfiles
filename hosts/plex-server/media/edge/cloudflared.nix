@@ -12,6 +12,7 @@ in {
     tunnels.${constants.cloudflared.tunnelId} = {
       credentialsFile = config.sops.secrets."cloudflared/credentials".path;
       default = "http_status:404";
+      ingress."ssh.${constants.network.domain}" = "ssh://localhost:22";
     };
   };
 }

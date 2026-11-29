@@ -7,13 +7,8 @@ in {
   mkCloudflaredIngress = {
     name,
     port,
-  }: let
-    host =
-      if name == ""
-      then constants.network.domain
-      else "${name}.${constants.network.domain}";
-  in {
-    "${host}" = "http://localhost:${toString port}";
+  }: {
+    "${name}.${constants.network.domain}" = "http://localhost:${toString port}";
   };
 
   mkCaddyVirtualHost = {

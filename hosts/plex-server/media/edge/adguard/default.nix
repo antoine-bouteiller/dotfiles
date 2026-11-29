@@ -40,6 +40,18 @@ in {
             "1.0.0.1"
           ];
         };
+        # Replaces the whole list on every start: blocklists added in the UI are dropped.
+        filters = let
+          registry = id: name: {
+            inherit id name;
+            enabled = true;
+            url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_${toString id}.txt";
+          };
+        in [
+          (registry 1 "AdGuard DNS filter")
+          (registry 48 "HaGeZi's Pro Blocklist")
+          (registry 44 "HaGeZi's Threat Intelligence Feeds")
+        ];
       };
     };
 

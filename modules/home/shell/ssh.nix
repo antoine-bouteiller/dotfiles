@@ -1,4 +1,9 @@
-{config, ...}: {
+{
+  config,
+  globals,
+  pkgs,
+  ...
+}: {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
@@ -12,6 +17,10 @@
           "LC_*"
         ];
         HashKnownHosts = true;
+      };
+      "ssh.antoinebouteiller.fr" = {
+        User = globals.hosts.plex-server.user;
+        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
       };
     };
   };

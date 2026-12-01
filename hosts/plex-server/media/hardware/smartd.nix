@@ -11,15 +11,15 @@
     Event: $SMARTD_FAILTYPE
     Details: $SMARTD_MESSAGE"
 
-        PAYLOAD=$(${pkgs.jq}/bin/jq -n \
-          --arg msg "$ALERT_TEXT" \
-          '{ "text": $msg }')
+        TOKEN=$(cat ${config.sops.secrets."smartd/telegram_token".path})
+        CHAT_ID=$(cat ${config.sops.secrets."smartd/telegram_chat_id".path})
 
-        ${pkgs.curl}/bin/curl -sS --fail-with-body -X POST \
-          -H "Content-Type: application/json" \
-          -d "$PAYLOAD" \
-          "http://localhost:${toString config.services.autoscan.port}/send_message" \
-          || echo "smartd webhook failed" >&2
+        # Pass the URL via --config so the bot token stays out of argv.
+        printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TOKEN" \
+          | ${pkgs.curl}/bin/curl -sS --fail-with-body --config - \
+            --data-urlencode "chat_id=$CHAT_ID" \
+            --data-urlencode "text=$ALERT_TEXT" \
+          || echo "smartd telegram alert failed" >&2
   '';
 in {
   services.smartd = {
@@ -37,6 +37,9 @@ in {
     ];
     notifications.mail.enable = false;
   };
+
+  sops.secrets."smartd/telegram_token".key = "telegram/token";
+  sops.secrets."smartd/telegram_chat_id".key = "telegram/chat_id";
 
   environment.systemPackages = [pkgs.hdparm pkgs.smartmontools];
 

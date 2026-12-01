@@ -41,12 +41,6 @@
   coolercontrol.port = 11987;
   immichPublicProxy.port = 3010;
 
-  authelia = {
-    port = 9091;
-    dataDir = "/var/lib/authelia-main";
-    user = "authelia-main";
-  };
-
   plex = {
     # Upstream services.plex hard-codes this port in its firewall rules but
     # does not expose it as a typed config option.

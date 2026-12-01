@@ -39,9 +39,8 @@ in {
               type = lib.types.bool;
               default = true;
               description = ''
-                Whether this Caddy route should import the auth proxy snippet.
-                Defaults to true so that forgetting it fails closed; set it to
-                false only for services that own their own authentication.
+                Whether this Caddy route requires an authenticated direct Tailscale connection.
+                Set to false only for services that own their own authentication.
               '';
             };
 

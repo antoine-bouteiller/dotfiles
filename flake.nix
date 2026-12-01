@@ -112,7 +112,7 @@
           bun = pkgs.callPackage ./pkgs/bun {};
           vite-plus = pkgs.callPackage ./pkgs/vite-plus {};
           claude-code = pkgs.callPackage ./pkgs/claude-code {};
-          caddy-cloudflare = pkgs.callPackage ./pkgs/caddy-cloudflare {};
+          caddy-with-plugins = pkgs.callPackage ./pkgs/caddy-with-plugins {};
           fff-mcp = pkgs.callPackage ./pkgs/fff-mcp {};
           pi = pkgs.callPackage ./pkgs/pi {};
           ai-usagebar = pkgs.callPackage ./pkgs/ai-usagebar {};

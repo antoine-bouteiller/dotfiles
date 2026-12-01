@@ -6,9 +6,10 @@
   pkg =
     (caddy.withPlugins {
       plugins = [
-        "github.com/caddy-dns/cloudflare@v${sources.version}"
+        "github.com/caddy-dns/cloudflare@${sources.cloudflarePluginVersion}"
+        "github.com/tailscale/caddy-tailscale@${sources.tailscalePluginVersion}"
       ];
-      inherit (sources) hash;
+      hash = sources.pluginSourcesHash;
     }).overrideAttrs
     (_: {
       doInstallCheck = false;

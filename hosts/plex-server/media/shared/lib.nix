@@ -26,18 +26,11 @@ in {
       ''
       else "reverse_proxy localhost:${toString port}";
 
-    # copy_headers only overwrites headers Authelia returns, so a client-sent
-    # Remote-* would otherwise reach the backend untouched. route{} pins the
-    # order: strip, then authenticate, then proxy.
     body =
       if auth
       then ''
         route {
-          request_header -Remote-User
-          request_header -Remote-Groups
-          request_header -Remote-Email
-          request_header -Remote-Name
-          import auth_proxy
+          import tailnet_private
           ${proxy}
         }
       ''

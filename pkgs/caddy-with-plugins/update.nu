@@ -3,42 +3,39 @@
 
 use ../update-utils.nu [root_dir github_headers]
 
-const github_repo = "caddy-dns/cloudflare"
+const cloudflare_repo = "caddy-dns/cloudflare"
 const fake_hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
-def fetch_latest_version []: nothing -> string {
-  http get -H (github_headers) $"https://api.github.com/repos/($github_repo)/tags?per_page=1"
+def fetch_latest_cloudflare_version []: nothing -> string {
+  http get -H (github_headers) $"https://api.github.com/repos/($cloudflare_repo)/tags?per_page=1"
   | get 0.name
-  | str replace -r '^v' ''
 }
 
-def set_sources [version: string, hash: string] {
+def set_sources [cloudflare_version: string, plugin_sources_hash: string] {
   let sources_path = root_dir $env.FILE_PWD $env.PWD | path join "sources.json"
   open $sources_path
-  | update version $version
-  | update hash $hash
+  | update cloudflarePluginVersion $cloudflare_version
+  | update pluginSourcesHash $plugin_sources_hash
   | save --force $sources_path
 }
 
 def main [] {
   let sources_path = root_dir $env.FILE_PWD $env.PWD | path join "sources.json"
   let sources = open $sources_path
-  let current_version = $sources.version
-  let current_hash = $sources.hash
-  let latest_version = fetch_latest_version
+  let current_version = $sources.cloudflarePluginVersion
+  let current_hash = $sources.pluginSourcesHash
+  let latest_version = fetch_latest_cloudflare_version
 
-  print $"Current version: ($current_version)"
-  print $"Latest version:  ($latest_version)"
+  print $"Current Cloudflare plugin version: ($current_version)"
+  print $"Latest Cloudflare plugin version:  ($latest_version)"
 
-  # caddy.withPlugins is a FOD whose contents depend on the nixpkgs caddy
-  # version, so the hash can drift even when the plugin version is
-  # unchanged. Always recompute it.
+  # The plugin sources hash also depends on the nixpkgs Caddy version.
   set_sources $latest_version $fake_hash
 
   print "Building to compute new hash..."
   let system = (nix eval --raw --impure --expr "builtins.currentSystem" | str trim)
   let build = (do {
-    nix build $".#packages.($system).caddy-cloudflare" --no-link --impure
+    nix build $".#packages.($system).caddy-with-plugins" --no-link --impure
   } | complete)
 
   print $build.stdout
@@ -60,8 +57,8 @@ def main [] {
   set_sources $latest_version $new_hash
 
   if $current_version == $latest_version and $current_hash == $new_hash {
-    print $"caddy-cloudflare ($latest_version) already up to date \(hash unchanged\)"
+    print $"caddy-with-plugins is up to date \(Cloudflare ($latest_version), hash unchanged\)"
   } else {
-    print $"Updated caddy-cloudflare to version ($latest_version) \(hash: ($new_hash)\)"
+    print $"Updated caddy-with-plugins \(Cloudflare ($latest_version), hash: ($new_hash)\)"
   }
 }

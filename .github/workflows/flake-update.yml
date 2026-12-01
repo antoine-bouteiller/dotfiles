@@ -32,10 +32,10 @@ jobs:
         env:
           NIX_PATH: nixpkgs=flake:nixpkgs
           GH_TOKEN: ${{ secrets.FLAKE_UPDATE_TOKEN }}
-        run: nix run --impure .#update --no-write-lock-file -- caddy-cloudflare
+        run: nix run --impure .#update --no-write-lock-file -- caddy-with-plugins
 
       - name: Verify Caddy build
-        run: nix build .#caddy-cloudflare --no-link --print-build-logs --no-write-lock-file
+        run: nix build .#caddy-with-plugins --no-link --print-build-logs --no-write-lock-file
 
       - name: Update dev flake.lock
         run: nix flake update --flake ./dev
@@ -51,7 +51,7 @@ jobs:
           git diff --cached --quiet && exit 0
           title="chore(deps): update flake locks"
           body="Automated weekly update of both flake locks."
-          if ! git diff --cached --quiet -- pkgs/caddy-cloudflare; then
+          if ! git diff --cached --quiet -- pkgs/caddy-with-plugins; then
             title="$title and Caddy plugin hash"
             body="Automated weekly update of both flake locks and the Caddy plugin hash, verified against the updated nixpkgs."
           fi

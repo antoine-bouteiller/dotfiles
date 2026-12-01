@@ -301,16 +301,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796003715,
-        "narHash": "sha256-EHJ8bYzq8+tFFDfKHp+2NW3HdZRIUlCq6FsWHYHYvik=",
+        "lastModified": 1796065376,
+        "narHash": "sha256-4xZLdQGyBr1WFsFmw0FYR8ANNNaYbjZpoH8EsvMZorU=",
         "owner": "rynfar",
         "repo": "meridian",
-        "rev": "5eb5d629bf92ea5d777b9c6b4a3e005694d533de",
+        "rev": "7936313321b3e26c3a71ab79813a2ace26bc43d0",
         "type": "github"
       },
       "original": {
         "owner": "rynfar",
-        "ref": "meridian-v1.95.0",
+        "ref": "meridian-v1.95.1",
         "repo": "meridian",
         "type": "github"
       }

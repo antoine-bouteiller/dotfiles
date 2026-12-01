@@ -12,6 +12,9 @@ in {
     ../modules/nixos
   ];
 
+  # Linux only: nix-darwin rejects it as store-corrupting on macOS.
+  nix.settings.auto-optimise-store = true;
+
   networking = {
     networkmanager.enable = true;
     hosts = {

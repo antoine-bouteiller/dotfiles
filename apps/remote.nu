@@ -34,8 +34,8 @@ def 'main prepare' [expected_user: string, nix: string] {
     ^sudo rm /etc/systemd/system/determinate-nixd.socket
   }
 
-  # Match hosts/base.nix: keep build-time deps so GC doesn't force re-fetching them.
-  "build-users-group = nixbld\nkeep-outputs = true\nkeep-derivations = true\n" + (nix-config) + "\n" | ^sudo tee /etc/nix/dotfiles.conf out> /dev/null
+  # Match hosts/base.nix and hosts/base-nixos.nix.
+  "build-users-group = nixbld\nkeep-outputs = true\nkeep-derivations = true\nauto-optimise-store = true\n" + (nix-config) + "\n" | ^sudo tee /etc/nix/dotfiles.conf out> /dev/null
   let config = ^sudo cat /etc/nix/nix.conf | complete
   if 'include dotfiles.conf' not-in ($config.stdout | lines) {
     "\ninclude dotfiles.conf\n" | ^sudo tee -a /etc/nix/nix.conf out> /dev/null

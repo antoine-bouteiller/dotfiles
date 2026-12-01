@@ -32,7 +32,7 @@
       url = "github:antoine-bouteiller/spec-viewer/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    meridian.url = "github:rynfar/meridian/meridian-v1.95.0";
+    meridian.url = "github:rynfar/meridian/meridian-v1.95.1";
     # Linux CLI and server; the lock records the immutable release URL behind this channel.
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";

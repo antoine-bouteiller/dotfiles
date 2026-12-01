@@ -83,7 +83,7 @@
     mkApps = system:
       {
         "rekey" = mkAppWith "rekey" system (keyTools system);
-        "apply" = mkAppWith "apply" system [self.packages.${system}.sudo-dialog];
+        "apply" = mkAppWith "apply" system (nixpkgs.lib.optional (builtins.elem system linuxSystems) self.packages.${system}.sudo-dialog);
         "clean" = mkApp "clean" system;
         "update" = mkApp "update" system;
         "update-input" = mkApp "update-input" system;

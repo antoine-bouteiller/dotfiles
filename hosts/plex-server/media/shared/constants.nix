@@ -1,6 +1,7 @@
 {
   network = {
     domain = "antoinebouteiller.fr";
+    tailnetAddressDirectory = "tailnet-address";
   };
 
   paths = {

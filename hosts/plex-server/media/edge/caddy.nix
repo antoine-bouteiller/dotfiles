@@ -1,11 +1,10 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }: let
+  tailnetAddressDirectory = (import ../shared/constants.nix).network.tailnetAddressDirectory;
   adminDirectory = "caddy-admin";
-  tailnetDirectory = "caddy-tailnet";
 in {
   sops.secrets."caddy/cloudflare_token" = {
     key = "cloudflare_token";
@@ -22,40 +21,6 @@ in {
     EnvironmentFile = [config.sops.templates."caddy-cloudflare.env".path];
     RuntimeDirectory = [adminDirectory];
     RuntimeDirectoryMode = "0700";
-  };
-
-  systemd.services.caddy-tailnet-address = {
-    description = "Publish Caddy's current Tailscale IPv4 address";
-    after = ["tailscaled.service"];
-    path = [pkgs.coreutils];
-
-    serviceConfig = {
-      Type = "oneshot";
-      TimeoutStartSec = "10s";
-      RuntimeDirectory = [tailnetDirectory];
-      RuntimeDirectoryMode = "0755";
-      RuntimeDirectoryPreserve = "yes";
-    };
-
-    script = ''
-      ip=$(timeout -k 1s 5s ${lib.getExe config.services.tailscale.package} ip -4) || ip=
-      range='^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])(\.(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){2}$'
-      if [[ ! $ip =~ $range ]]; then
-        rm -f -- "''${RUNTIME_DIRECTORY:?}"/*
-      elif [[ ! -f "$RUNTIME_DIRECTORY/$ip" ]]; then
-        rm -f -- "$RUNTIME_DIRECTORY"/*
-        touch -- "$RUNTIME_DIRECTORY/$ip"
-      fi
-    '';
-  };
-
-  systemd.timers.caddy-tailnet-address = {
-    wantedBy = ["timers.target"];
-    timerConfig = {
-      OnBootSec = "1s";
-      OnUnitActiveSec = "30s";
-      AccuracySec = "1s";
-    };
   };
 
   services.caddy = {
@@ -76,7 +41,7 @@ in {
           remote_ip 100.64.0.0/10
           expression `{http.request.remote.host} != {http.request.local.host}`
           file {
-            root /run/${tailnetDirectory}
+            root /run/${tailnetAddressDirectory}
             try_files {http.request.local.host}
           }
         }

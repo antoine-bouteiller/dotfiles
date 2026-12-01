@@ -4,10 +4,11 @@
   pkgs,
   ...
 }: let
+  tailnetAddressDirectory = (import ../../shared/constants.nix).network.tailnetAddressDirectory;
+  addressPath = "/run/${tailnetAddressDirectory}";
   localDomains = lib.unique (map (service: service.domain) (lib.attrValues config.local.media));
+  rewriteArgs = lib.escapeShellArgs ([addressPath "/var/lib/AdGuardHome/AdGuardHome.yaml"] ++ localDomains);
   rewrites = "${pkgs.nushell}/bin/nu --no-config-file ${./rewrites.nu}";
-  adguardYaml = "/var/lib/AdGuardHome/AdGuardHome.yaml";
-  handoffDir = "/run/adguardhome-tailscale-rewrites";
   port = 3000;
 in {
   config = {
@@ -55,39 +56,26 @@ in {
       };
     };
 
-    # AdGuard is the host's only resolver, so it must start without Tailscale.
-    # A once-per-boot service publishes rewrites into a root-owned runtime
-    # directory and queues a native restart only when they changed; AdGuard's own
-    # pre-start hook applies them while the daemon is stopped, never touching the
-    # live YAML. Doing the lookup inside AdGuard is impossible: its sandbox has no
-    # AF_UNIX for the tailscaled socket.
-    systemd.tmpfiles.rules = ["d ${handoffDir} 0755 root root - -"];
+    systemd.paths.adguardhome-tailscale-rewrites = {
+      wantedBy = ["multi-user.target"];
+      pathConfig.PathChanged = addressPath;
+    };
 
     systemd.services.adguardhome-tailscale-rewrites = {
-      description = "Resolve AdGuard Home local DNS rewrites once at boot";
+      description = "Check AdGuard Home rewrites against the Tailscale address";
       wantedBy = ["multi-user.target"];
-      wants = ["adguardhome.service" "tailscaled.service"];
-      after = ["adguardhome.service" "tailscaled.service"];
-
-      path = [
-        pkgs.coreutils
-        pkgs.tailscale
-        pkgs.systemd
-      ];
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        TimeoutStartSec = "70s";
-      };
-
+      wants = ["adguardhome.service"];
+      after = ["adguardhome.service" "tailnet-address.service"];
+      path = [pkgs.systemd];
+      serviceConfig.Type = "oneshot";
       script = ''
-        ${rewrites} resolve ${adguardYaml} ${handoffDir}/rewrites.json ${lib.escapeShellArgs localDomains}
+        ${rewrites} --restart-if-changed ${rewriteArgs}
       '';
     };
 
+    # AdGuard writes its YAML on shutdown; apply rewrites only before startup.
     systemd.services.adguardhome.preStart = lib.mkAfter ''
-      ${rewrites} apply ${handoffDir}/rewrites.json ${adguardYaml} \
+      ${rewrites} ${rewriteArgs} \
         || echo "AdGuard rewrite update failed; retaining working DNS configuration" >&2
     '';
   };

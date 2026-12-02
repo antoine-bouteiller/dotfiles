@@ -25,6 +25,8 @@ in
       home.packages = [
         customPkgs.bun
         customPkgs.vite-plus
+        pkgs.nodejs
+        pkgs.pnpm
       ];
 
       programs = {

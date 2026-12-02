@@ -34,14 +34,19 @@ def 'main prepare' [expected_user: string, nix: string] {
     ^sudo rm /etc/systemd/system/determinate-nixd.socket
   }
 
-  # Match hosts/base.nix and hosts/base-nixos.nix.
-  "build-users-group = nixbld\nkeep-outputs = true\nkeep-derivations = true\nauto-optimise-store = true\n" + (nix-config) + "\n" | ^sudo tee /etc/nix/dotfiles.conf out> /dev/null
+  # Unlike hosts/base.nix, drop build inputs: the VM never evaluates, and its disk is small.
+  "build-users-group = nixbld\nauto-optimise-store = true\n" + (nix-config) + "\n" | ^sudo tee /etc/nix/dotfiles.conf out> /dev/null
   let config = ^sudo cat /etc/nix/nix.conf | complete
   if 'include dotfiles.conf' not-in ($config.stdout | lines) {
     "\ninclude dotfiles.conf\n" | ^sudo tee -a /etc/nix/nix.conf out> /dev/null
   }
   for unit in [nix-daemon.service nix-daemon.socket] {
     ^sudo ln -sfn $"($profile)/lib/systemd/system/($unit)" $"/etc/systemd/system/($unit)"
+  }
+  # The installer's root profiles pin its own Nix and a nixpkgs channel; the default profile replaces both.
+  let installer_profiles = glob '/nix/var/nix/profiles/per-user/root/{channels,profile}*'
+  if ($installer_profiles | is-not-empty) {
+    ^sudo rm -f ...$installer_profiles
   }
   ^sudo systemctl daemon-reload
   ^sudo systemctl enable --now nix-daemon.socket

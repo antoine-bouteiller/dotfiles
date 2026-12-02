@@ -64,6 +64,12 @@
     initExtra = "exec ${lib.getExe pkgs.zsh} -l";
   };
 
-  targets.genericLinux.enable = true;
+  targets.genericLinux = {
+    enable = true;
+    # No /dev/dri: Mesa drivers would never load.
+    gpu.enable = false;
+  };
+  # The full archive is 230 MB; shells use C.UTF-8 or en_US.UTF-8.
+  i18n.glibcLocales = pkgs.glibcLocalesUtf8;
   programs.home-manager.enable = true;
 }

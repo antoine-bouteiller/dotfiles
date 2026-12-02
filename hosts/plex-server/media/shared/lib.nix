@@ -13,18 +13,18 @@ in {
 
   mkCaddyVirtualHost = {
     domain,
-    port,
+    upstream,
     auth ? false,
     extraProxyConfig ? "",
   }: let
     proxy =
       if extraProxyConfig != ""
       then ''
-        reverse_proxy localhost:${toString port} {
+        reverse_proxy ${upstream} {
           ${extraProxyConfig}
         }
       ''
-      else "reverse_proxy localhost:${toString port}";
+      else "reverse_proxy ${upstream}";
 
     body =
       if auth

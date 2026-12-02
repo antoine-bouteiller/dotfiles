@@ -1,4 +1,4 @@
-{config, ...}: let
+_: let
   constants = import ../shared/constants.nix;
   downloadDir = "${constants.paths.mediaDir}/torrents";
 in {
@@ -42,8 +42,8 @@ in {
 
       Preferences.WebUI = {
         Address = "127.0.0.1";
-        # Only qui, the *arr apps and the homepage widget touch this API, all
-        # from localhost. qui carries the login for everything from outside.
+        # Only Armadarr, the *arr apps and the homepage widget touch this API, all
+        # from localhost. Armadarr carries the login for everything from outside.
         LocalHostAuth = false;
       };
     };
@@ -52,19 +52,7 @@ in {
   # Downloads have to stay group-writable for plex/sonarr/radarr.
   systemd.services.qbittorrent.serviceConfig.UMask = "002";
 
-  sops.secrets."qui/session_secret" = {};
-
-  services.qui = {
-    enable = true;
-    secretFile = config.sops.secrets."qui/session_secret".path;
-  };
-
   systemd.tmpfiles.rules = [
     "d '${downloadDir}'             0775 ${constants.libraryOwner.user} ${constants.libraryOwner.group} - -"
   ];
-
-  local.media.qui = {
-    port = config.services.qui.settings.port;
-    auth = true;
-  };
 }

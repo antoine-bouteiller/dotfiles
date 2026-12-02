@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./armadarr.nix
     ./autoscan.nix
     ./bazarr.nix
     ./prowlarr.nix

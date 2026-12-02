@@ -9,8 +9,8 @@
   exposedServices = config.local.media;
   publicServices = lib.filterAttrs (_: svc: svc.public) exposedServices;
 
-  # Catch exposed services that forgot to specify a port.
-  servicesMissingPort = lib.filterAttrs (_: svc: svc.port == null) exposedServices;
+  servicesWithoutSingleUpstream = lib.filterAttrs (_: svc: (svc.port == null) == (svc.socket == null)) exposedServices;
+  publicSocketServices = lib.filterAttrs (_: svc: svc.socket != null) publicServices;
 in {
   options.local.media = lib.mkOption {
     default = {};
@@ -33,6 +33,12 @@ in {
               type = lib.types.nullOr lib.types.port;
               default = null;
               description = "Service port to expose through Caddy and optional Cloudflare Tunnel.";
+            };
+
+            socket = lib.mkOption {
+              type = lib.types.nullOr lib.types.path;
+              default = null;
+              description = "Unix socket Caddy proxies to instead of port. Not available to public services.";
             };
 
             auth = lib.mkOption {
@@ -71,8 +77,12 @@ in {
   config = {
     assertions = [
       {
-        assertion = servicesMissingPort == {};
-        message = "Every local.media.<name> service must define port. Missing: ${builtins.concatStringsSep ", " (builtins.attrNames servicesMissingPort)}";
+        assertion = servicesWithoutSingleUpstream == {};
+        message = "Every local.media.<name> service must define exactly one of port or socket: ${builtins.concatStringsSep ", " (builtins.attrNames servicesWithoutSingleUpstream)}";
+      }
+      {
+        assertion = publicSocketServices == {};
+        message = "Public local.media.<name> services must use port: ${builtins.concatStringsSep ", " (builtins.attrNames publicSocketServices)}";
       }
     ];
 
@@ -81,7 +91,10 @@ in {
         _: svc:
           mkCaddyVirtualHost {
             inherit (svc) domain;
-            inherit (svc) port;
+            upstream =
+              if svc.socket != null
+              then "unix/${svc.socket}"
+              else "localhost:${toString svc.port}";
             inherit (svc) auth;
             inherit (svc) extraProxyConfig;
           }

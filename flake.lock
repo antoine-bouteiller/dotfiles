@@ -16,10 +16,31 @@
         "type": "github"
       }
     },
+    "armadarr": {
+      "inputs": {
+        "git-hooks": "git-hooks",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796214060,
+        "narHash": "sha256-8gTpB9dLmFWN1G3T5z6DqURbZLzaDrtoHYIOeH9Vn3s=",
+        "owner": "antoine-bouteiller",
+        "repo": "armadarr",
+        "rev": "882dd65b23f6ae43cda98ecf2cccd12a89b0d335",
+        "type": "github"
+      },
+      "original": {
+        "owner": "antoine-bouteiller",
+        "repo": "armadarr",
+        "type": "github"
+      }
+    },
     "autoscan": {
       "inputs": {
         "bun-flake": "bun-flake",
-        "git-hooks": "git-hooks",
+        "git-hooks": "git-hooks_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -144,6 +165,22 @@
         "type": "github"
       }
     },
+    "flake-compat_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -169,6 +206,28 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
+          "armadarr",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795742716,
+        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "git-hooks_2": {
+      "inputs": {
+        "flake-compat": "flake-compat_2",
+        "nixpkgs": [
           "autoscan",
           "nixpkgs"
         ]
@@ -187,9 +246,9 @@
         "type": "github"
       }
     },
-    "git-hooks_2": {
+    "git-hooks_3": {
       "inputs": {
-        "flake-compat": "flake-compat_3",
+        "flake-compat": "flake-compat_4",
         "nixpkgs": [
           "spec-viewer",
           "nixpkgs"
@@ -441,7 +500,7 @@
     },
     "pre-commit": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_3",
         "nixpkgs": [
           "lanzaboote",
           "nixpkgs"
@@ -497,6 +556,7 @@
     "root": {
       "inputs": {
         "agent-browser-skill": "agent-browser-skill",
+        "armadarr": "armadarr",
         "autoscan": "autoscan",
         "darwin": "darwin",
         "home-manager": "home-manager",
@@ -578,7 +638,7 @@
     },
     "spec-viewer": {
       "inputs": {
-        "git-hooks": "git-hooks_2",
+        "git-hooks": "git-hooks_3",
         "nixpkgs": [
           "nixpkgs"
         ],

@@ -28,6 +28,10 @@
       url = "github:antoine-bouteiller/autoscan";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    armadarr = {
+      url = "github:antoine-bouteiller/armadarr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     spec-viewer = {
       url = "github:antoine-bouteiller/spec-viewer/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -188,7 +192,10 @@
       plex-server = mkNixosHost {
         hostname = "plex-server";
         system = "x86_64-linux";
-        extraModules = [inputs.autoscan.nixosModules.default];
+        extraModules = [
+          inputs.autoscan.nixosModules.default
+          inputs.armadarr.nixosModules.default
+        ];
       };
 
       desktop = mkNixosHost {

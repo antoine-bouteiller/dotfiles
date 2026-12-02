@@ -1,10 +1,5 @@
-{config, ...}: let
-  constants = import ../shared/constants.nix;
-in {
-  services.seerr = {
-    enable = true;
-    configDir = constants.seerr.dataDir;
-  };
+{config, ...}: {
+  services.seerr.enable = true;
 
   local.media.seerr = {
     host = "media";

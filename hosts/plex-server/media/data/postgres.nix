@@ -69,7 +69,6 @@ in {
   # PostgreSQL
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_18;
     initdbArgs = [
       "--auth-host=scram-sha-256"
       "--pwfile=${config.sops.secrets."postgres/password".path}"

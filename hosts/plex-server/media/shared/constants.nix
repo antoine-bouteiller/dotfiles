@@ -80,7 +80,6 @@
   seerr = {
     user = "seerr";
     group = "seerr";
-    dataDir = "/var/lib/jellyseerr";
   };
 
   sonarr = {

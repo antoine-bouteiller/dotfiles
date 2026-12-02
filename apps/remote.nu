@@ -65,7 +65,7 @@ def 'main activate' [expected_user: string, activation_drv: string, nh: string, 
   ^install -D -m 600 /dev/null $sops_key_file
   try {
     $env.SOPS_AGE_KEY | save --force $sops_key_file
-    ^$nh home switch --show-activation-logs ($result | get 0.outputs.out)
+    ^$nh home switch ($result | get 0.outputs.out)
   } catch {|err|
     rm --force $sops_key_file
     error make {msg: $err.msg}

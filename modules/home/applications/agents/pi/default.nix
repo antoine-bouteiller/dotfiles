@@ -39,7 +39,7 @@
   # Extension updates need no API keys, so skip the sops wrapper.
   piUpdateExtensions = pkgs.writeShellApplication {
     name = "pi-update-extensions";
-    runtimeInputs = [pkgs.bun pkgs.git];
+    runtimeInputs = [customPkgs.bun pkgs.git];
     text = "exec ${lib.getExe customPkgs.pi} update --extensions";
   };
 

@@ -69,9 +69,13 @@ in {
   # PostgreSQL
   services.postgresql = {
     enable = true;
+    package = pkgs.postgresql_18;
     initdbArgs = [
       "--auth-host=scram-sha-256"
       "--pwfile=${config.sops.secrets."postgres/password".path}"
+      # The builtin provider keeps collations stable across glibc updates.
+      "--locale=C.UTF-8"
+      "--locale-provider=builtin"
     ];
 
     # ident map: allow pgbouncer OS user to connect as each service DB user

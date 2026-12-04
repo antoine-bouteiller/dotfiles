@@ -222,7 +222,7 @@ in
               {
                 # PATH lookup: a store path baked into a long-lived shell dangles after GC.
                 out=$(command pi -p --no-session --no-mcp --offline --tools bash,read --thinking low \
-                  --model azure/gpt-6-luna \
+                  --model azure/gpt-6.2-sol \
                   "/skill:conventional-commit Commit the staged changes. Splitting is delegated: split into several commits when the skill's rules call for it, without asking.")
                 ret=$?
               } always {

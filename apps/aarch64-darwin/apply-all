@@ -33,7 +33,7 @@ def main [...targets: string] {
     {label: $label, command: [$nu.current-exe --no-config-file ($env.FILE_PWD | path join apply-remote) $target]}
   }
   let gc = {label: gc, command: [$nu.current-exe --no-config-file ($env.FILE_PWD | path join clean)]}
-  mut rows = $remotes | append {label: $host, command: [nh darwin switch --no-nom $config.public_ref -H $host -- ...$config.nix_args]}
+  mut rows = $remotes | append {label: $host, command: [nh darwin switch --no-rom $config.public_ref -H $host -- ...$config.nix_args]}
   let width = $rows.label | append $gc.label | str length | math max
   let start = date now
   $rows | each {|row| start-job $row.label $row.command } | ignore

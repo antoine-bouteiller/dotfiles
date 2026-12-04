@@ -70,3 +70,6 @@ float("git_float", "Open Lazygit", "Git", { "lazygit" })
 
 rex.bind("cmd+shift+v", "nvim_float")
 rex.bind("cmd+shift+g", "git_float")
+
+-- Pi reports this through OSC 7577; preview.25 has no built-in rule trusting it.
+rex.set("resume.trust.pi", { command = { "pi", "--session", rex.match.uuid } })

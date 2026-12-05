@@ -8,9 +8,19 @@
 } @ args: let
   cfg = config.local.home-manager.agents;
   system = pkgs.stdenv.hostPlatform.system;
-  package = inputs.meridian.packages.${system}.default.override {
-    claude-code = inputs.self.packages.${system}.claude-code;
-  };
+  package =
+    (inputs.meridian.packages.${system}.default.override {
+      claude-code = inputs.self.packages.${system}.claude-code;
+    }).overrideAttrs (old: {
+      # Upstream outputHash went stale when bun.lock changed (rynfar/meridian@eab8d9b); drop once it matches.
+      passthru =
+        old.passthru
+        // {
+          node_modules = old.passthru.node_modules.overrideAttrs {
+            outputHash = "sha256-AM2ez86bMsXxn+M3QdQZ+u0mIVMM983SX/bPfboS38I=";
+          };
+        };
+    });
 in {
   config = lib.mkIf (cfg.enable && cfg.pi.enable && cfg.claude-code.enable) (lib.mkMerge [
     {

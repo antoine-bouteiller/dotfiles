@@ -44,6 +44,11 @@
         vscode-langservers-extracted
         yaml-language-server
         svelte-language-server
+        go
+        gopls
+        gotools
+        gofumpt
+        golangci-lint
       ];
       # Absolute paths: extraPackages are appended to PATH, so another tsc (e.g. TypeScript 5) would win.
       initLua = ''
@@ -56,6 +61,7 @@
 
     local.home-manager.neovim.lazyvimExtras = [
       "lazyvim.plugins.extras.editor.neo-tree"
+      "lazyvim.plugins.extras.lang.go"
       "lazyvim.plugins.extras.lang.json"
       "lazyvim.plugins.extras.lang.nix"
       "lazyvim.plugins.extras.lang.python"
@@ -74,6 +80,7 @@
       "nvim/lua/plugins/disable-news-alert.lua".source = ./lazyvim/lua/plugins/disable-news-alert.lua;
       "nvim/lua/plugins/catppuccin.lua".source = ./lazyvim/lua/plugins/catppuccin.lua;
       "nvim/lua/plugins/fff.lua".source = ./lazyvim/lua/plugins/fff.lua;
+      "nvim/lua/plugins/go.lua".source = ./lazyvim/lua/plugins/go.lua;
       "nvim/lua/plugins/lsp.lua".source = ./lazyvim/lua/plugins/lsp.lua;
       "nvim/lua/plugins/markdown.lua".source = ./lazyvim/lua/plugins/markdown.lua;
       "nvim/lua/plugins/neo-tree.lua".source = ./lazyvim/lua/plugins/neo-tree.lua;

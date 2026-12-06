@@ -144,11 +144,19 @@ in {
     xdg.configFile = {
       "umbriel/noctalia/config.toml".source = (pkgs.formats.toml {}).generate "noctalia-umbriel.toml" (
         lib.recursiveUpdate config.programs.noctalia.settings {
-          plugins.enabled = lib.remove "raycursive/niri-displays" config.programs.noctalia.settings.plugins.enabled;
-          bar.default.start = lib.remove "niri-display" config.programs.noctalia.settings.bar.default.start;
+          plugins.enabled = lib.remove "raycursive/niri-displays" config.programs.noctalia.settings.plugins.enabled ++ ["noctalia/umbriel-companion"];
+          bar.default.start = map (widget:
+            if widget == "niri-display"
+            then "umbriel-companion"
+            else widget)
+          config.programs.noctalia.settings.bar.default.start;
         }
         // {
-          widget = lib.removeAttrs config.programs.noctalia.settings.widget ["niri-display"];
+          widget =
+            lib.removeAttrs config.programs.noctalia.settings.widget ["niri-display"]
+            // {
+              "umbriel-companion".type = "noctalia/umbriel-companion:bar";
+            };
         }
       );
       "umbriel/noctalia/palettes/Dotfiles.json".source = config.xdg.configFile."noctalia/palettes/Dotfiles.json".source;

@@ -34,6 +34,9 @@ in {
 
   environment.systemPackages = [pkgs.olympus];
 
+  # Prevent hid-generic from claiming the Pro Controller on its first connection.
+  boot.kernelModules = ["hid_nintendo"];
+
   # Avoid Bluetooth sniff-mode stalls; reapply for each Pro Controller connection.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/bustype}=="0005", ATTRS{id/vendor}=="057e", ATTRS{id/product}=="2009", ATTRS{name}=="Pro Controller", TAG+="systemd", ENV{SYSTEMD_WANTS}+="bluetooth-no-sniff@%s{uniq}.service"

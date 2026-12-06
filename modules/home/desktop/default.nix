@@ -26,6 +26,12 @@ mkModule args "local.home-manager.desktop" {
 
   config = _: {
     local.home-manager.terminal.enable = lib.mkDefault true;
+    home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.spotify];
+    xdg.autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      enable = true;
+      entries = ["${pkgs.spotify}/share/applications/spotify.desktop"];
+    };
+
     services.udiskie = {
       enable = true;
       tray = "never";

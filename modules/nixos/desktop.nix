@@ -90,7 +90,7 @@ mkModule args "local.nixos.desktop" {
       enable = true;
       passwordless-sync-users = [host.user];
       settings = {
-        session.default = "niri";
+        session.default = "umbriel";
         # Noctalia auto-syncs its appearance to sync.toml through the constrained helper.
         appearance = {
           font_family = "Inter";

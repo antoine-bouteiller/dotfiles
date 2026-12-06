@@ -2,11 +2,23 @@
   sops.secrets."armadarr/encryption_key" = {
     owner = config.services.armadarr.user;
   };
+  sops.secrets."armadarr/tmdb_api_token" = {
+    key = "tmdb_api_token";
+    owner = config.services.armadarr.user;
+  };
+  sops.secrets."armadarr/tvdb_api_key" = {
+    key = "tvdb_api_key";
+    owner = config.services.armadarr.user;
+  };
 
   services.armadarr = {
     enable = true;
     admin.host = config.local.media.armadarr.domain;
-    secrets.encryptionKeyFile = config.sops.secrets."armadarr/encryption_key".path;
+    secrets = {
+      encryptionKeyFile = config.sops.secrets."armadarr/encryption_key".path;
+      tmdbTokenFile = config.sops.secrets."armadarr/tmdb_api_token".path;
+      tvdbApiKeyFile = config.sops.secrets."armadarr/tvdb_api_key".path;
+    };
   };
 
   local.media.armadarr.socket = builtins.head config.systemd.sockets.armadarr.listenStreams;

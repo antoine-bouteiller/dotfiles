@@ -50,6 +50,8 @@
         gofumpt
         golangci-lint
         buf
+        kotlin-language-server
+        ktlint
       ];
       # Absolute paths: extraPackages are appended to PATH, so another tsc (e.g. TypeScript 5) would win.
       initLua = ''
@@ -64,6 +66,7 @@
       "lazyvim.plugins.extras.editor.neo-tree"
       "lazyvim.plugins.extras.lang.go"
       "lazyvim.plugins.extras.lang.json"
+      "lazyvim.plugins.extras.lang.kotlin"
       "lazyvim.plugins.extras.lang.nix"
       "lazyvim.plugins.extras.lang.python"
       "lazyvim.plugins.extras.lang.rust"
@@ -82,6 +85,7 @@
       "nvim/lua/plugins/catppuccin.lua".source = ./lazyvim/lua/plugins/catppuccin.lua;
       "nvim/lua/plugins/fff.lua".source = ./lazyvim/lua/plugins/fff.lua;
       "nvim/lua/plugins/go.lua".source = ./lazyvim/lua/plugins/go.lua;
+      "nvim/lua/plugins/kotlin.lua".source = ./lazyvim/lua/plugins/kotlin.lua;
       "nvim/lua/plugins/lsp.lua".source = ./lazyvim/lua/plugins/lsp.lua;
       "nvim/lua/plugins/markdown.lua".source = ./lazyvim/lua/plugins/markdown.lua;
       "nvim/lua/plugins/neo-tree.lua".source = ./lazyvim/lua/plugins/neo-tree.lua;

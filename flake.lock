@@ -645,11 +645,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796319023,
-        "narHash": "sha256-+uSYamQPgnhKpacnmHVt234whuhwmtPGLSNx2JCLdJQ=",
+        "lastModified": 1796568812,
+        "narHash": "sha256-JBUejpe85QaI75QERsv73k/UZtUkoK7EHO5g2kEmGpQ=",
         "owner": "antoine-bouteiller",
         "repo": "spec-viewer",
-        "rev": "c26a9f5a02cbbf1fae79263fa634a6f39e697b9f",
+        "rev": "5d47e0f0f43eec8fe78dde65bfeed5048f14f4e4",
         "type": "github"
       },
       "original": {

@@ -49,6 +49,7 @@
         gotools
         gofumpt
         golangci-lint
+        buf
       ];
       # Absolute paths: extraPackages are appended to PATH, so another tsc (e.g. TypeScript 5) would win.
       initLua = ''
@@ -85,6 +86,7 @@
       "nvim/lua/plugins/markdown.lua".source = ./lazyvim/lua/plugins/markdown.lua;
       "nvim/lua/plugins/neo-tree.lua".source = ./lazyvim/lua/plugins/neo-tree.lua;
       "nvim/lua/plugins/nix.lua".source = ./lazyvim/lua/plugins/nix.lua;
+      "nvim/lua/plugins/proto.lua".source = ./lazyvim/lua/plugins/proto.lua;
       "nvim/lua/plugins/snacks-animated-scrolling-off.lua".source = ./lazyvim/lua/plugins/snacks-animated-scrolling-off.lua;
       "nvim/plugin/after/transparency.lua".source = ./lazyvim/plugin/after/transparency.lua;
       "nvim/lazyvim.json".text = builtins.toJSON {

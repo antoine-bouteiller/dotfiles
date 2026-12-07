@@ -30,6 +30,7 @@ in {
         force = true;
         text = builtins.toJSON {
           pi.codeSystemPrompt = false;
+          pi.thinking = "adaptive";
         };
       };
     }

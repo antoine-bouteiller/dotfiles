@@ -17,6 +17,7 @@ in {
     enable = true;
     group = constants.libraryOwner.group;
     admin.host = config.local.media.armadarr.domain;
+    byparr.enable = true;
     secrets = {
       encryptionKeyFile = config.sops.secrets."armadarr/encryption_key".path;
       tmdbTokenFile = config.sops.secrets."armadarr/tmdb_api_token".path;

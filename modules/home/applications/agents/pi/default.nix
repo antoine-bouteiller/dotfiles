@@ -14,7 +14,7 @@
     then "anthropic/claude-sonnet-5-5"
     else "azure/gpt-6-luna";
   agentModels =
-    ["azure/gpt-6.2-sol"]
+    ["azure/gpt-6.2-astra" "azure/gpt-6.2-sol"]
     ++ lib.optional agents.claude-code.enable "anthropic/claude-opus-5-5"
     ++ [quickModel];
 
@@ -159,6 +159,7 @@ in
                 allowedModels = agentModels;
                 modelNotes =
                   {
+                    "azure/gpt-6.2-astra" = "most capable GPT model: the hardest implementation, debugging, and architecture tasks, and complex reviews, including of Claude-produced work; prefer azure/gpt-6.2-sol when its depth suffices";
                     "azure/gpt-6.2-sol" = "complex implementation, difficult debugging, architecture, and deep reviews; required for deep reviews of Claude-produced work; prefer ${quickModel} for routine scouting, research, bounded edits, and lightweight reviews";
                     ${quickModel} = "default for routine scouting, research, context gathering, bounded implementation, and lightweight reviews of GPT-produced work; use low thinking for straightforward tasks; escalate to azure/gpt-6.2-sol for unresolved ambiguity or cross-cutting reasoning";
                   }

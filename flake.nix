@@ -37,7 +37,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     meridian = {
-      url = "github:rynfar/meridian/meridian-v1.97.0";
+      url = "github:rynfar/meridian/meridian-v1.98.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Linux CLI and server; the lock records the immutable release URL behind this channel.

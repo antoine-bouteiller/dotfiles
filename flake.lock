@@ -280,16 +280,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796344484,
-        "narHash": "sha256-SR6OYDV7U1JZBO1oYYqoV7e9ueyYoqMrDEt95A4lsLc=",
+        "lastModified": 1796800160,
+        "narHash": "sha256-wAbYfEOce8qXwia4YzF55RAGWX6DkIgPoGW9BAHYS/s=",
         "owner": "rynfar",
         "repo": "meridian",
-        "rev": "d105ad0a20af117a8521799b335b53d319d72ddd",
+        "rev": "fad73f60e1cf45adc623272e5569248be9046da2",
         "type": "github"
       },
       "original": {
         "owner": "rynfar",
-        "ref": "meridian-v1.97.0",
+        "ref": "meridian-v1.98.0",
         "repo": "meridian",
         "type": "github"
       }

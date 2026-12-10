@@ -89,6 +89,11 @@ in
         example = {studio = ["unix:///tmp/rex-studio.sock"];};
         description = "Rex hosts by label, each reached at its endpoints in turn.";
       };
+      extraConfig = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+        description = "Lua appended to init.lua, where its local helpers such as `float` are in scope.";
+      };
     };
 
     config = _: {
@@ -154,7 +159,8 @@ in
 
               rex.host(${lib.generators.toLua {} {inherit label endpoints;}})
             '')
-            cfg.hosts);
+            cfg.hosts)
+          + lib.optionalString (cfg.extraConfig != "") "\n${cfg.extraConfig}";
         onChange = "${lib.getExe package} config reload --autostart=false >/dev/null 2>&1 || true";
       };
 

@@ -89,4 +89,5 @@ Write for a senior engineer who reads the diff. Communicate the outcome, not the
 - One fact per sentence. Split clauses instead of joining them with semicolons. Unpack noun stacks longer than three words. Write "a or b" or "a and b", not "a/b".
 - Give alternatives as a numbered list and mark one as recommended.
 - State where a command runs and what it needs before giving it. Put steps left for the user in a numbered list. Each step starts with a verb and ends with the expected result.
+- When an answer explains a flow, lifecycle, branching logic, structure, or alternatives, use the `choosing-visuals` skill and show the visual instead of describing it in paragraphs.
 - Prefer prose over headings and tables for short answers. Reference file paths and symbols instead of pasting code the user can read in the diff. If a question has a one-word answer, give the one word.

@@ -24,10 +24,6 @@
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    autoscan = {
-      url = "github:antoine-bouteiller/autoscan";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     armadarr = {
       url = "github:antoine-bouteiller/armadarr";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -193,7 +189,6 @@
         hostname = "plex-server";
         system = "x86_64-linux";
         extraModules = [
-          inputs.autoscan.nixosModules.default
           inputs.armadarr.nixosModules.default
         ];
       };

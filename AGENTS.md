@@ -56,7 +56,7 @@ Secrets via sops-nix. Entry point: `flake.nix`.
 - `local.nixos.workstation` selects desktop, the Home Manager workstation profile, and shared `dell`/`desktop` packages; `local.nixos.desktop` owns resolved, PipeWire, Bluetooth, and xwayland-satellite; Darwin selects the Home Manager profile directly.
 - `local.home-manager.desktop` owns Niri and terminal selection; use `desktop.extraNiriConfig` for host outputs and keep Steam scaling plus `eDP-1` in host files.
 - Set MCP servers with `programs.mcp.servers`; agents enable `programs.mcp` when servers exist.
-- Shared Servarr integration is `hosts/plex-server/media/arr/shared.nix`; upstream Immich owns database extensions/setup; the download bundle owns Podman.
+- Upstream Immich owns database extensions/setup; the download bundle owns Podman.
 - `nix run .#apply-remote -- <user>@<vm-host>` deploys Git-tracked local contents of the public
   checkout and optional `.private/`, including uncommitted edits, to standalone `vm`. Stage new
   files first; no commit or push is required. It copies Nix source snapshots to the VM and

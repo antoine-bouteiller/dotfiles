@@ -42,14 +42,14 @@ in {
 
       Preferences.WebUI = {
         Address = "127.0.0.1";
-        # Only Armadarr, the *arr apps and the homepage widget touch this API, all
+        # Only Armadarr and the homepage widget touch this API, all
         # from localhost. Armadarr carries the login for everything from outside.
         LocalHostAuth = false;
       };
     };
   };
 
-  # Downloads have to stay group-writable for plex/sonarr/radarr.
+  # Downloads have to stay group-writable for plex/armadarr.
   systemd.services.qbittorrent.serviceConfig.UMask = "002";
 
   systemd.tmpfiles.rules = [

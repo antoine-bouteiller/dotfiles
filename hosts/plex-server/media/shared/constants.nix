@@ -22,18 +22,6 @@
     group = "media";
   };
 
-  autoscan = {
-    user = "autoscan";
-    group = "autoscan";
-    dataDir = "/var/lib/autoscan";
-  };
-
-  bazarr = {
-    user = "bazarr";
-    group = "media";
-    dataDir = "/var/lib/bazarr";
-  };
-
   # The cloudflared tunnel UUID (printed by `cloudflared tunnel create`).
   # The matching credentials JSON is stored in sops as
   # `cloudflared/credentials` and rendered at /run/secrets/.
@@ -59,34 +47,6 @@
   };
 
   postgres.user = "postgres";
-
-  prowlarr = {
-    user = "prowlarr";
-    group = "prowlarr";
-    dataDir = "/var/lib/prowlarr";
-  };
-
-  radarr = {
-    user = "radarr";
-    group = "media";
-    dataDir = "/var/lib/radarr";
-  };
-
-  recyclarr = {
-    user = "recyclarr";
-    group = "recyclarr";
-  };
-
-  seerr = {
-    user = "seerr";
-    group = "seerr";
-  };
-
-  sonarr = {
-    user = "sonarr";
-    group = "media";
-    dataDir = "/var/lib/sonarr";
-  };
 
   qbittorrent = {
     user = "qbittorrent";

@@ -3,26 +3,6 @@
   localMedia = config.local.media;
 in {
   sops.secrets = {
-    "homepage/sonarr_api_key" = {
-      key = "sonarr_api_key";
-      owner = "homepage-dashboard";
-    };
-    "homepage/radarr_api_key" = {
-      key = "radarr_api_key";
-      owner = "homepage-dashboard";
-    };
-    "homepage/prowlarr_api_key" = {
-      key = "prowlarr_api_key";
-      owner = "homepage-dashboard";
-    };
-    "homepage/bazarr_api_key" = {
-      key = "bazarr_api_key";
-      owner = "homepage-dashboard";
-    };
-    "homepage/seerr_api_key" = {
-      key = "seerr_api_key";
-      owner = "homepage-dashboard";
-    };
     "homepage/immich_api_key" = {
       key = "immich_api_key";
       owner = "homepage-dashboard";
@@ -56,13 +36,6 @@ in {
             header = false;
             style = "row";
             columns = 2;
-          };
-        }
-        {
-          Arr = {
-            header = false;
-            style = "row";
-            columns = 3;
           };
         }
         {
@@ -116,71 +89,6 @@ in {
                 url = "http://localhost:${toString config.services.immich.port}";
                 key = "{{HOMEPAGE_FILE_IMMICH_API_KEY}}";
                 version = 2;
-              };
-            };
-          }
-        ];
-      }
-      {
-        Arr = [
-          {
-            Seerr = {
-              icon = "seerr.svg";
-              href = "https://${localMedia.seerr.domain}";
-              widget = {
-                type = "seerr";
-                url = "http://localhost:${toString config.services.seerr.port}";
-                key = "{{HOMEPAGE_FILE_SEERR_API_KEY}}";
-              };
-            };
-          }
-          {
-            Sonnar = {
-              icon = "sonarr.svg";
-              href = "https://${localMedia.sonarr.domain}";
-              widget = {
-                type = "sonarr";
-                url = "http://localhost:${toString config.services.sonarr.settings.server.port}";
-                key = "{{HOMEPAGE_FILE_SONARR_API_KEY}}";
-                fields = ["wanted"];
-              };
-            };
-          }
-          {
-            Radarr = {
-              icon = "radarr.svg";
-              href = "https://${localMedia.radarr.domain}";
-              widget = {
-                type = "radarr";
-                url = "http://localhost:${toString config.services.radarr.settings.server.port}";
-                key = "{{HOMEPAGE_FILE_RADARR_API_KEY}}";
-                fields = ["wanted"];
-              };
-            };
-          }
-          {
-            Prowlarr = {
-              icon = "prowlarr.svg";
-              href = "https://${localMedia.prowlarr.domain}";
-              widget = {
-                type = "prowlarr";
-                url = "http://localhost:${toString config.services.prowlarr.settings.server.port}";
-                key = "{{HOMEPAGE_FILE_PROWLARR_API_KEY}}";
-                fields = [
-                  "numberOfFailGrabs"
-                  "numberOfFailQueries"
-                ];
-              };
-            };
-          }
-          {
-            Bazarr = {
-              icon = "bazarr.svg";
-              href = "https://${localMedia.bazarr.domain}";
-              widget = {
-                type = "bazarr";
-                url = "http://localhost:${toString config.services.bazarr.settings.general.port}";
-                key = "{{HOMEPAGE_FILE_BAZARR_API_KEY}}";
               };
             };
           }
@@ -257,12 +165,7 @@ in {
 
   systemd.services.homepage-dashboard.environment = {
     HOSTNAME = "127.0.0.1";
-    HOMEPAGE_FILE_SONARR_API_KEY = config.sops.secrets."homepage/sonarr_api_key".path;
-    HOMEPAGE_FILE_RADARR_API_KEY = config.sops.secrets."homepage/radarr_api_key".path;
-    HOMEPAGE_FILE_PROWLARR_API_KEY = config.sops.secrets."homepage/prowlarr_api_key".path;
-    HOMEPAGE_FILE_BAZARR_API_KEY = config.sops.secrets."homepage/bazarr_api_key".path;
     HOMEPAGE_FILE_IMMICH_API_KEY = config.sops.secrets."homepage/immich_api_key".path;
-    HOMEPAGE_FILE_SEERR_API_KEY = config.sops.secrets."homepage/seerr_api_key".path;
   };
 
   local.media.dashboard = {

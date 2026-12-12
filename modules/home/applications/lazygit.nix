@@ -4,7 +4,8 @@ in {
   programs.lazygit = {
     enable = true;
     # Lazygit ignores core.pager; delta reads its options from gitconfig.
-    settings.git.diffRenderers = [{command = "delta --paging=never";}];
+    # Syntect's Svelte grammar loops forever on some hunks, and Lazygit leaves the stuck delta running.
+    settings.git.diffRenderers = [{command = "delta --paging=never --syntax-theme=none";}];
     settings.gui.theme = {
       activeBorderColor = [colors.blue "bold"];
       inactiveBorderColor = [colors.textFaint];

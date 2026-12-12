@@ -1,5 +1,7 @@
 {config, ...}: let
   constants = import ../shared/constants.nix;
+  inherit (config.local.media.armadarr) domain;
+  publicAddress = "127.0.0.1:${toString constants.armadarr.publicPort}";
 in {
   sops.secrets."armadarr/encryption_key" = {
     owner = config.services.armadarr.user;
@@ -16,7 +18,14 @@ in {
   services.armadarr = {
     enable = true;
     group = constants.libraryOwner.group;
-    admin.host = config.local.media.armadarr.domain;
+    admin.host = domain;
+    public = {
+      address = publicAddress;
+      access = {
+        teamDomain = "https://antoine-bouteiller.cloudflareaccess.com";
+        audience = "5c74ae882248d67d1c7aac6ea15aa1a28a8bb2dab4d23326bc4542d65c5d5320";
+      };
+    };
     byparr.enable = true;
     downloadRoot = "${constants.paths.mediaDir}/torrents";
     secrets = {
@@ -26,5 +35,10 @@ in {
     };
   };
 
-  local.media.armadarr.socket = builtins.head config.systemd.sockets.armadarr.listenStreams;
+  local.media.armadarr = {
+    host = "media";
+    socket = builtins.head config.systemd.sockets.armadarr.listenStreams;
+  };
+
+  services.cloudflared.tunnels.${constants.cloudflared.tunnelId}.ingress.${domain} = "http://${publicAddress}";
 }

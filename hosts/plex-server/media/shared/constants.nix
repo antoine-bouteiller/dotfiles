@@ -27,6 +27,7 @@
   # `cloudflared/credentials` and rendered at /run/secrets/.
   cloudflared.tunnelId = "8bf26bb6-b100-4e7f-9016-2d74c6deb378";
 
+  armadarr.publicPort = 5055;
   coolercontrol.port = 11987;
   immichPublicProxy.port = 3010;
 

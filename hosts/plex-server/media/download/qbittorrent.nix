@@ -1,4 +1,4 @@
-_: let
+{config, ...}: let
   constants = import ../shared/constants.nix;
   downloadDir = "${constants.paths.mediaDir}/torrents";
 in {
@@ -42,12 +42,13 @@ in {
 
       Preferences.WebUI = {
         Address = "127.0.0.1";
-        # Only Armadarr and the homepage widget touch this API, all
-        # from localhost. Armadarr carries the login for everything from outside.
+        # Caddy proxies from localhost, so the tailnet gate is the only login.
         LocalHostAuth = false;
       };
     };
   };
+
+  local.media.qbittorrent.port = config.services.qbittorrent.webuiPort;
 
   # Downloads have to stay group-writable for plex/armadarr.
   systemd.services.qbittorrent.serviceConfig.UMask = "002";

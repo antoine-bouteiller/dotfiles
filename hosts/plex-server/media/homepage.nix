@@ -133,7 +133,7 @@ in {
           {
             qBittorrent = {
               icon = "qbittorrent.svg";
-              href = "https://${localMedia.armadarr.domain}/downloads";
+              href = "https://${localMedia.qbittorrent.domain}";
               widget = {
                 type = "qbittorrent";
                 url = "http://localhost:${toString config.services.qbittorrent.webuiPort}";

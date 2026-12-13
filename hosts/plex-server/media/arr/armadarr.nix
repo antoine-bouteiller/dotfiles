@@ -14,6 +14,17 @@ in {
     key = "tvdb_api_key";
     owner = config.services.armadarr.user;
   };
+  sops.secrets."armadarr/telegram_token" = {
+    key = "telegram/token";
+    owner = config.services.armadarr.user;
+  };
+  sops.secrets."armadarr/telegram_chat_id".key = "telegram/chat_id";
+
+  # The module only takes the chat ID as a plain string; keep it out of the store.
+  sops.templates."armadarr-telegram.env".content = ''
+    TELEGRAM_CHAT_ID=${config.sops.placeholder."armadarr/telegram_chat_id"}
+  '';
+  systemd.services.armadarr.serviceConfig.EnvironmentFile = [config.sops.templates."armadarr-telegram.env".path];
 
   services.armadarr = {
     enable = true;
@@ -32,6 +43,7 @@ in {
       encryptionKeyFile = config.sops.secrets."armadarr/encryption_key".path;
       tmdbTokenFile = config.sops.secrets."armadarr/tmdb_api_token".path;
       tvdbApiKeyFile = config.sops.secrets."armadarr/tvdb_api_key".path;
+      telegramBotTokenFile = config.sops.secrets."armadarr/telegram_token".path;
     };
   };
 

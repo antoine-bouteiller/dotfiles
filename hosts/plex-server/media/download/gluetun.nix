@@ -81,7 +81,7 @@
     # Tailscale node sharing gluetun's netns -> all its egress exits via Proton.
     tailscale-exit = {
       # renovate: datasource=docker depName=tailscale/tailscale
-      image = "docker.io/tailscale/tailscale@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c"; # v1.106.4
+      image = "docker.io/tailscale/tailscale@sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387"; # v1.106.5
       autoStart = true;
       dependsOn = ["gluetun"];
       environment = {

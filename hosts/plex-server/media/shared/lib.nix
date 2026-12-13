@@ -14,11 +14,17 @@ in {
   mkCaddyVirtualHost = {
     domain,
     upstream,
+    root ? null,
     auth ? false,
     extraProxyConfig ? "",
   }: let
-    proxy =
-      if extraProxyConfig != ""
+    handler =
+      if root != null
+      then ''
+        root * ${root}
+        file_server
+      ''
+      else if extraProxyConfig != ""
       then ''
         reverse_proxy ${upstream} {
           ${extraProxyConfig}
@@ -31,10 +37,10 @@ in {
       then ''
         route {
           import tailnet_private
-          ${proxy}
+          ${handler}
         }
       ''
-      else proxy;
+      else handler;
   in {
     "${domain}" = {
       extraConfig = ''

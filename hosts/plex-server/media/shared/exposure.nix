@@ -9,8 +9,8 @@
   exposedServices = config.local.media;
   publicServices = lib.filterAttrs (_: svc: svc.public) exposedServices;
 
-  servicesWithoutSingleUpstream = lib.filterAttrs (_: svc: (svc.port == null) == (svc.socket == null)) exposedServices;
-  publicSocketServices = lib.filterAttrs (_: svc: svc.socket != null) publicServices;
+  servicesWithoutSingleUpstream = lib.filterAttrs (_: svc: lib.count (v: v != null) [svc.port svc.socket svc.root] != 1) exposedServices;
+  publicNonPortServices = lib.filterAttrs (_: svc: svc.port == null) publicServices;
 in {
   options.local.media = lib.mkOption {
     default = {};
@@ -39,6 +39,12 @@ in {
               type = lib.types.nullOr lib.types.path;
               default = null;
               description = "Unix socket Caddy proxies to instead of port. Not available to public services.";
+            };
+
+            root = lib.mkOption {
+              type = lib.types.nullOr lib.types.path;
+              default = null;
+              description = "Directory Caddy serves as static files instead of proxying. Not available to public services.";
             };
 
             auth = lib.mkOption {
@@ -78,11 +84,11 @@ in {
     assertions = [
       {
         assertion = servicesWithoutSingleUpstream == {};
-        message = "Every local.media.<name> service must define exactly one of port or socket: ${builtins.concatStringsSep ", " (builtins.attrNames servicesWithoutSingleUpstream)}";
+        message = "Every local.media.<name> service must define exactly one of port, socket, or root: ${builtins.concatStringsSep ", " (builtins.attrNames servicesWithoutSingleUpstream)}";
       }
       {
-        assertion = publicSocketServices == {};
-        message = "Public local.media.<name> services must use port: ${builtins.concatStringsSep ", " (builtins.attrNames publicSocketServices)}";
+        assertion = publicNonPortServices == {};
+        message = "Public local.media.<name> services must use port: ${builtins.concatStringsSep ", " (builtins.attrNames publicNonPortServices)}";
       }
     ];
 
@@ -90,7 +96,7 @@ in {
       lib.concatMapAttrs (
         _: svc:
           mkCaddyVirtualHost {
-            inherit (svc) domain;
+            inherit (svc) domain root;
             upstream =
               if svc.socket != null
               then "unix/${svc.socket}"

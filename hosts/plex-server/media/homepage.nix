@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   constants = import ./shared/constants.nix;
   localMedia = config.local.media;
 in {
@@ -17,6 +21,14 @@ in {
 
   services.homepage-dashboard = {
     enable = true;
+    # Next.js serves /icons/* from the package's public directory.
+    package = pkgs.homepage-dashboard.overrideAttrs (old: {
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          install -Dm644 ${./icons/armadarr.svg} $out/share/homepage/public/icons/armadarr.svg
+        '';
+    });
     allowedHosts = localMedia.dashboard.domain;
     settings = {
       title = "Antoine's Dashboard";
@@ -74,6 +86,12 @@ in {
     services = [
       {
         Apps = [
+          {
+            Armadarr = {
+              icon = "/icons/armadarr.svg";
+              href = "https://${localMedia.armadarr.domain}";
+            };
+          }
           {
             Plex = {
               icon = "plex.svg";

@@ -29,7 +29,14 @@ mkModule args "local.home-manager.desktop" {
     home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.spotify];
     xdg.autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       enable = true;
-      entries = ["${pkgs.spotify}/share/applications/spotify.desktop"];
+      entries = [
+        "${pkgs.writeTextDir "spotify.desktop" ''
+          [Desktop Entry]
+          Type=Application
+          Name=Spotify
+          Exec=${lib.getExe pkgs.spotify} --minimized
+        ''}/spotify.desktop"
+      ];
     };
 
     services.udiskie = {

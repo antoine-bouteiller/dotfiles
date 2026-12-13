@@ -24,11 +24,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797177456,
-        "narHash": "sha256-UB2HY0guptgxWufn4NkxFEGcLsnLZWAN1J/ChbpZ6Xo=",
+        "lastModified": 1797187518,
+        "narHash": "sha256-z8iOi2eXqJCA+05d5JYn6Od5SSj+PYS42UPmHT7/Ma4=",
         "owner": "antoine-bouteiller",
         "repo": "armadarr",
-        "rev": "9a5303e505d26c4fa7ba9623d5e1959b40159ec4",
+        "rev": "00ad4bcb0f5bcf1424abe33d4512e7770d59ff6b",
         "type": "github"
       },
       "original": {

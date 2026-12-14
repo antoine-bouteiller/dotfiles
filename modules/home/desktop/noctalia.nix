@@ -9,6 +9,8 @@
   inherit (import ../../../lib/palette.nix {inherit lib;}) colors;
 in {
   config = lib.mkIf config.local.home-manager.desktop.enable {
+    home.file."Pictures/Wallpapers".source = ./wallpapers;
+
     programs.noctalia = {
       enable = true;
       customPalettes.Dotfiles.dark = {
@@ -122,7 +124,7 @@ in {
           ];
         };
         wallpaper = {
-          directory = "${./wallpapers}";
+          directory = "${config.home.homeDirectory}/Pictures/Wallpapers/horizontal";
           automation.enabled = true;
         };
         theme = {

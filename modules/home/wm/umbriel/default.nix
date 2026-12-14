@@ -202,6 +202,15 @@ in {
                 height = 920;
               };
             }
+            {
+              # Chromium uses Bitwarden's extension ID followed by the profile name.
+              match.app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-";
+              default_floating = true;
+              default_floating_size_px = {
+                width = 480;
+                height = 630;
+              };
+            }
           ];
           keybinds = lib.listToAttrs binds;
         };

@@ -2,6 +2,8 @@
 
 The macOS agent pairs images by filename without the extension. Use one JPEG or PNG per name in each of `horizontal/` and `vertical/`. Unmatched images do not rotate.
 
+Landscape `cyberpunk-2077`: [source JPEG](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/d96bb958-4e6c-4ce0-9447-fbe226fbbecf/dm71x1p-89f33362-299b-4cc9-a36e-e5a696110951.jpg).
+
 | Name                   | Portrait artwork                                                                                                                                                                                                                                                                                                                              |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `clear-day`            | An alpine lake companion, not the same painting: Albert Bierstadt’s public-domain [_Among the Sierra Nevada, California_](https://americanart.si.edu/artwork/among-sierra-nevada-california-2059), cropped from the [high-resolution scan](https://commons.wikimedia.org/wiki/File:Bierstadt_-_Among_the_Sierra_Nevada_Mountains_-_1868.jpg). |

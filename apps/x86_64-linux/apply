@@ -2,13 +2,18 @@
 
 use ../private-config.nu *
 
-def main --wrapped [...args: string] {
+def main --wrapped [--switch, ...args: string] {
   let config = (private-config)
   let split_args = (split-nh-args $args)
+  let operation = if $switch { 'switch' } else { 'boot' }
 
-  print 'Applying NixOS configuration...'
+  print $"Running NixOS ($operation)..."
   let host = (^hostname -s | str trim)
-  ^nh os switch $config.public_ref -H $host ...$split_args.nh_args -- ...$split_args.nix_args ...$config.nix_args
-  print 'Switch to new generation complete!'
+  ^nh os $operation $config.public_ref -H $host ...$split_args.nh_args -- ...$split_args.nix_args ...$config.nix_args
+  if $switch {
+    print 'Switch to new generation complete!'
+  } else {
+    print 'New generation staged. Reboot to activate it.'
+  }
   source clean
 }

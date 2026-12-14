@@ -41,7 +41,8 @@ Hosts:
 
 | Command                                      | Effect                                                                      |
 | -------------------------------------------- | --------------------------------------------------------------------------- |
-| `nix run .#apply`                            | `darwin-rebuild`/`nixos-rebuild switch` for the current host                |
+| `nix run .#apply`                            | stage for next boot on NixOS, switch immediately on macOS                   |
+| `nix run .#apply -- --switch`                | switch immediately on NixOS                                                 |
 | `nix run .#update`                           | `nix flake update` + run every package's `update.nu`                        |
 | `nix run .#clean`                            | GC all but the 2 latest generations                                         |
 | `nix build .#checks.<system>.<host>`         | dry build a host (CI builds all)                                            |
@@ -52,6 +53,9 @@ Hosts:
 In a local NixOS Wayland or macOS desktop session, `.#apply` and `sudo` found on Claude Code's
 `PATH` show a dialog when sudo needs a password. SSH and regular shell commands keep their
 usual behavior. The dialog does not change sudo's credential cache or Claude Code's permissions.
+
+Scheduled NixOS upgrades also stage for the next boot. This keeps the running kernel and
+NVIDIA userspace driver in sync until you reboot.
 
 `apply-remote` targets the standalone Home Manager `vm`, not the nix-darwin Linux-builder VM.
 

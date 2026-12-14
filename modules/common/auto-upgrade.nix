@@ -181,6 +181,7 @@ in {
           dates = systemdCalendar;
           flake = "${flakePath}#${config.networking.hostName}";
           flags = ["-L"];
+          operation = lib.mkDefault "boot";
           inherit (cfg) allowReboot;
         }
         // lib.optionalAttrs cfg.allowReboot {

@@ -29,6 +29,14 @@ in
     # The bundled Python's sqlite3 module needs a library absent from the AppImage.
     extraPkgs = pkgs: [pkgs.sqlite];
 
+    profile = ''
+      # XWayland applies the primary output's DPI to every monitor.
+      if [[ -n "''${WAYLAND_DISPLAY:-}" && -z "''${QT_QPA_PLATFORM:-}" ]]; then
+        export QT_QPA_PLATFORM='wayland;xcb'
+        export _AMM_OWNS_QT_PLATFORM=1
+      fi
+    '';
+
     extraInstallCommands = ''
       install -Dm644 ${contents}/mod-manager.desktop $out/share/applications/amethyst-mod-manager.desktop
       substituteInPlace $out/share/applications/amethyst-mod-manager.desktop \

@@ -1,17 +1,17 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "platforms": {
     "aarch64-darwin": {
-      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.11.0/fff-mcp-aarch64-apple-darwin",
-      "hash": "sha256-zGBtlBjPp3ZDdtzXsyoz5kWabLmkcYvjZrAk3Kbp/q0="
+      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.12.0/fff-mcp-aarch64-apple-darwin",
+      "hash": "sha256-kqv397nTYhIjxoYK5H4gXjUKZqwnN7wh6xdGjrwX3BU="
     },
     "x86_64-linux": {
-      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.11.0/fff-mcp-x86_64-unknown-linux-gnu",
-      "hash": "sha256-G2RZR8+ghvgIDNZBmJnjLLLFMbEiYYwRQdkVXkSc5kc="
+      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.12.0/fff-mcp-x86_64-unknown-linux-gnu",
+      "hash": "sha256-MG10+okjQHbae1Qb1lCIbxk9lsM21v5kyZzKuhXbb5A="
     },
     "aarch64-linux": {
-      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.11.0/fff-mcp-aarch64-unknown-linux-gnu",
-      "hash": "sha256-9BP9GAnxj3ukRSQBAZLSlWLWuldF4zkmvhi5nKtu24k="
+      "url": "https://github.com/dmtrKovalenko/fff/releases/download/v0.12.0/fff-mcp-aarch64-unknown-linux-gnu",
+      "hash": "sha256-7wgzODMawnysobrJxnJKcY2iUtUA4OQGqRNuw3ezW3c="
     }
   }
 }

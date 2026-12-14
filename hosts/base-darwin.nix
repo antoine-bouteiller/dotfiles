@@ -49,6 +49,21 @@ in {
     };
   };
 
+  launchd.user.agents.wallpaper.serviceConfig = {
+    ProgramArguments = launchdProgram {
+      name = "wallpaper";
+      logDir = "$HOME/Library/Logs";
+      command = [
+        (pkgs.runCommandCC "darwin-wallpaper" {} ''
+          $CC -fobjc-arc -framework AppKit ${./darwin-wallpaper.m} -o "$out"
+        '')
+        "${../modules/home/desktop/wallpapers}"
+      ];
+    };
+    KeepAlive = true;
+    LimitLoadToSessionType = "Aqua";
+  };
+
   # Both the system manual and the uninstaller's embedded system eval build
   # darwin-manual-html, which fails on current nixpkgs (nixos-render-docs
   # dropped --toc-depth; nix-darwin master not yet fixed). Re-enable once

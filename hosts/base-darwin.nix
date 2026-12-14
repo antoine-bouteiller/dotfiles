@@ -55,7 +55,7 @@ in {
       logDir = "$HOME/Library/Logs";
       command = [
         (pkgs.runCommandCC "darwin-wallpaper" {} ''
-          $CC -fobjc-arc -framework AppKit ${./darwin-wallpaper.m} -o "$out"
+          $CC -fobjc-arc -framework AppKit -framework CoreGraphics -framework ApplicationServices ${./darwin-wallpaper.m} -o "$out"
         '')
         "${../modules/home/desktop/wallpapers}"
       ];

@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   appimageTools,
+  makeWrapper,
   runCommand,
   nix-update,
   writeShellScript,
@@ -20,6 +21,11 @@
     chmod +x appimage
     ./appimage --appimage-extract
     cp -a squashfs-root/. $out
+
+    # Desktop protocol handlers launch outside the FHS environment.
+    substituteInPlace $out/share/amethyst-mod-manager/Nexus/nxm_handler.py \
+      --replace-fail 'os.environ.get("APPIMAGE")' \
+        'os.environ.get("AMETHYST_NIX_LAUNCHER") or os.environ.get("APPIMAGE")'
   '';
 in
   appimageTools.wrapAppImage {
@@ -37,7 +43,11 @@ in
       fi
     '';
 
+    nativeBuildInputs = [makeWrapper];
+
     extraInstallCommands = ''
+      wrapProgram $out/bin/${pname} \
+        --set AMETHYST_NIX_LAUNCHER "$out/bin/${pname}"
       install -Dm644 ${contents}/mod-manager.desktop $out/share/applications/amethyst-mod-manager.desktop
       substituteInPlace $out/share/applications/amethyst-mod-manager.desktop \
         --replace-fail 'Exec=mod-manager' "Exec=$out/bin/${pname}"

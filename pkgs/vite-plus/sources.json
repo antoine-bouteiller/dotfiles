@@ -1,21 +1,21 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "platforms": {
     "x86_64-linux": {
-      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-linux-x64-gnu/-/vite-plus-cli-linux-x64-gnu-1.10.0.tgz",
-      "hash": "sha512-EV8pgSoTCrRUXsvytGwvVNygoLIojaUeW9I8CTX2p/B+Tzfsv78sv/msNdVTsm0Pab5I9YeXsqy9vtGrJNJC5g=="
+      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-linux-x64-gnu/-/vite-plus-cli-linux-x64-gnu-1.11.0.tgz",
+      "hash": "sha512-kTQtAn5B+MT4Q9nL6auHbQsEjrPEWea3I7hHZB71Hhq1hc9JOsPNSlieX+pamUlMoMEv8SLvqao5j2L7itdhtQ=="
     },
     "aarch64-linux": {
-      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-linux-arm64-gnu/-/vite-plus-cli-linux-arm64-gnu-1.10.0.tgz",
-      "hash": "sha512-lSigtYOUMKQKqIg8iVwUtEr33O7mG+qtcmcQTzOmAvlVyCmgkwU13m929z54TOAsDwLbbmn54ulKV15wJKFl1w=="
+      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-linux-arm64-gnu/-/vite-plus-cli-linux-arm64-gnu-1.11.0.tgz",
+      "hash": "sha512-RMawzqUXHcwQwfWWnlPe9sXnqcKsKteT/bBvMNM+DyMJdAB3ySWFrGZca9rjbvcHJeCVUJAlDGxYxf54LL0UsA=="
     },
     "x86_64-darwin": {
-      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-x64/-/vite-plus-cli-darwin-x64-1.10.0.tgz",
-      "hash": "sha512-jUm+Q2L3jxfTubBjmYfx9xCyNNwY7OpvnkgQrPY35r7bQxMMYHNoDQICwGngvYSuePiLo+KTiyKAeQdhP8xAxg=="
+      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-x64/-/vite-plus-cli-darwin-x64-1.11.0.tgz",
+      "hash": "sha512-NU6DRTSGBdamOnls+b4ReUwU6xstr4hGyghqY0fFKXwsnwQVxWkwMXeCfb4Fqqt3+wBcihU4OTDvmePgyZ4nNw=="
     },
     "aarch64-darwin": {
-      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.10.0.tgz",
-      "hash": "sha512-jbyQEiHOerCB7utqBG6wOzrkAV7olCa3TKbKU2/ytRQScQ5BL67PLszaKxcmQdVxNkwsOR9lsuHKg53HmIxqwA=="
+      "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-darwin-arm64/-/vite-plus-cli-darwin-arm64-1.11.0.tgz",
+      "hash": "sha512-rPTbxuGRXzulEhsU0X0uXCahd8JD/4EK9f0BQd/FC2cRb2ubmzAXIfXJHmZGtEiPNCd9AjH70EhU23y7jWyPJA=="
     }
   }
 }

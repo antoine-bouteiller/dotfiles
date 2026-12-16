@@ -1,18 +1,17 @@
 {
   mkModule,
   inputs,
+  osConfig,
   pkgs,
   config,
   lib,
   ...
 } @ args: let
   cfg = config.local.home-manager.rex;
-  appPackage = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.rex;
-  # The app bundles the CLI.
-  package =
+  rex =
     if cfg.client.enable
-    then appPackage
-    else config.programs.rex.package;
+    then "${osConfig.homebrew.prefix}/bin/rex"
+    else lib.getExe config.programs.rex.package;
   agents = config.local.home-manager.agents;
   claude = agents.enable && agents.claude-code.enable;
   inherit (import ../../../../lib/palette.nix {inherit lib;}) colors hexToRgb;
@@ -71,7 +70,7 @@
   # The upstream stub skill defers to `rex __internal skill`, so it tracks the installed CLI.
   skill = pkgs.runCommand "rex-agent-skill" {} ''
     export HOME=$TMPDIR
-    ${lib.getExe package} skill setup --agent claude --session-naming --autostart=false >/dev/null
+    ${lib.getExe inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex} skill setup --agent claude --session-naming --autostart=false >/dev/null
     cp -R $HOME/.claude/skills/rex $out
   '';
 in
@@ -100,13 +99,13 @@ in
       assertions = [
         {
           assertion = cfg.client.enable -> pkgs.stdenv.hostPlatform.isDarwin;
-          message = "local.home-manager.rex.client packages the macOS app only.";
+          message = "local.home-manager.rex.client requires macOS.";
         }
       ];
 
       programs.rex = {
         enable = true;
-        # The app's CLI comes without the terminfo entry and ssh guard this module installs.
+        # Homebrew links the CLI bundled with Rex.app.
         package = lib.mkIf cfg.client.enable null;
       };
       services.rex.enable = cfg.server.enable;
@@ -117,11 +116,8 @@ in
       home.sessionVariables.REX_AUTOSTART = lib.mkIf cfg.server.enable "false";
       programs.bash.bashrcExtra = lib.mkIf cfg.server.enable "export REX_AUTOSTART=false";
 
-      home.packages = lib.mkIf cfg.client.enable [appPackage];
-
-      # Sparkle would replace the Nix-managed app with a version the store CLI doesn't match.
       targets.darwin.defaults."com.superlogical.rex" = lib.mkIf cfg.client.enable {
-        SUEnableAutomaticChecks = false;
+        SUEnableAutomaticChecks = true;
         "Workspace.darkThemeID" = themeId;
         # A plain two-finger swipe scrolls sideways; Option-swipe toggles the sidebar.
         "Workspace.sidebarSwipe" = "optionSwipe";
@@ -143,7 +139,7 @@ in
             '')
             cfg.hosts)
           + lib.optionalString (cfg.extraConfig != "") "\n${cfg.extraConfig}";
-        onChange = "${lib.getExe package} config reload --autostart=false >/dev/null 2>&1 || true";
+        onChange = "${rex} config reload --autostart=false >/dev/null 2>&1 || true";
       };
 
       home.file =

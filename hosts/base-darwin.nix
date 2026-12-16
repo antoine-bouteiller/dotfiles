@@ -7,6 +7,7 @@
   ...
 }: let
   launchdProgram = import ../lib/launchd-program.nix {inherit lib pkgs;};
+  rex = config.home-manager.users.${host.user}.local.home-manager.rex;
 in {
   imports = [
     ./base.nix
@@ -120,6 +121,10 @@ in {
       "spotify"
       "plex"
     ];
+    # Cask upgrades stop the Rex server and its sessions. Let Sparkle update the app instead.
+    extraConfig = lib.mkIf (rex.enable && rex.client.enable) ''
+      cask "rex-app", pin: true
+    '';
     greedyCasks = true;
     masApps = {
       "runcat" = 6757801838;

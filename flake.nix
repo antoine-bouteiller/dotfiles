@@ -119,7 +119,6 @@
           fff-mcp = pkgs.callPackage ./pkgs/fff-mcp {};
           pi = pkgs.callPackage ./pkgs/pi {};
           ai-usagebar = pkgs.callPackage ./pkgs/ai-usagebar {};
-          rex = pkgs.callPackage ./pkgs/rex {};
           sudo-dialog = pkgs.callPackage ./pkgs/sudo-dialog.nix {};
         }
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {

@@ -185,6 +185,7 @@ in
               doubleEscapeAction = "none";
             };
             models = {
+              providers.azure.modelOverrides."gpt-6.3-astra".contextWindow = 1050000;
               providers.azure.modelOverrides."gpt-6.2-sol".contextWindow = 1050000;
               providers.anthropic = lib.mkIf agents.claude-code.enable {
                 baseUrl = "http://127.0.0.1:3456";

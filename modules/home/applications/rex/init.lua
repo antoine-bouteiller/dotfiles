@@ -71,5 +71,21 @@ float("git_float", "Open Lazygit", "Git", { "lazygit" })
 rex.bind("cmd+shift+v", "nvim_float")
 rex.bind("cmd+shift+g", "git_float")
 
+-- Asks in the command palette for programs such as Pi's /teleport: rex.ui.pick when args has
+-- items, else rex.ui.input. Only an action can prompt; a `rex do` script always gets `unsupported`.
+rex.action({
+  name = "pi_prompt",
+  title = "Pi: Prompt",
+  run = function(_, args)
+    local value, why
+    if args.items ~= nil then
+      value, why = rex.ui.pick(args)
+    else
+      value, why = rex.ui.input(args)
+    end
+    return { value = value, why = why }
+  end,
+})
+
 -- Pi reports this through OSC 7577; preview.25 has no built-in rule trusting it.
 rex.set("resume.trust.pi", { command = { "pi", "--session", rex.match.uuid } })

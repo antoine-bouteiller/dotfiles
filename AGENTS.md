@@ -21,13 +21,13 @@ Secrets via sops-nix. Entry point: `flake.nix`.
 
 ## Commands
 
-| Command                              | Effect                                                    |
-| ------------------------------------ | --------------------------------------------------------- |
-| `nix run .#apply`                    | stage for next boot on NixOS, switch immediately on macOS |
-| `nix run .#apply -- --switch`        | switch immediately on NixOS                               |
-| `nix run .#update`                   | `nix flake update` + run every package's `update.nu`      |
-| `nix run .#clean`                    | GC all but the 2 latest generations                       |
-| `nix build .#checks.<system>.<host>` | dry build a host (CI builds all)                          |
+| Command                              | Effect                                                |
+| ------------------------------------ | ----------------------------------------------------- |
+| `nix run .#apply`                    | NixOS: host's `local.nixos.activation`; macOS: switch |
+| `nix run .#apply -- --switch`        | switch immediately on NixOS                           |
+| `nix run .#update`                   | `nix flake update` + run every package's `update.nu`  |
+| `nix run .#clean`                    | GC all but the 2 latest generations                   |
+| `nix build .#checks.<system>.<host>` | dry build a host (CI builds all)                      |
 
 ## Layout
 

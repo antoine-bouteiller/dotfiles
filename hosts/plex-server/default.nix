@@ -15,6 +15,9 @@ in {
 
   flakePath = "${config.users.users.${user}.home}/nixconfig";
 
+  # Headless and rebooting it remotely is risky.
+  local.nixos.activation = "switch";
+
   services.openssh = {
     enable = true;
     openFirewall = true;

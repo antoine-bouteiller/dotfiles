@@ -41,7 +41,7 @@ Hosts:
 
 | Command                                      | Effect                                                                      |
 | -------------------------------------------- | --------------------------------------------------------------------------- |
-| `nix run .#apply`                            | stage for next boot on NixOS, switch immediately on macOS                   |
+| `nix run .#apply`                            | NixOS: host's `local.nixos.activation` (default: boot); macOS: switch       |
 | `nix run .#apply -- --switch`                | switch immediately on NixOS                                                 |
 | `nix run .#update`                           | `nix flake update` + run every package's `update.nu`                        |
 | `nix run .#clean`                            | GC all but the 2 latest generations                                         |
@@ -54,8 +54,8 @@ In a local NixOS Wayland or macOS desktop session, `.#apply` and `sudo` found on
 `PATH` show a dialog when sudo needs a password. SSH and regular shell commands keep their
 usual behavior. The dialog does not change sudo's credential cache or Claude Code's permissions.
 
-Scheduled NixOS upgrades also stage for the next boot. This keeps the running kernel and
-NVIDIA userspace driver in sync until you reboot.
+Scheduled NixOS upgrades follow `local.nixos.activation` too. Its default, `boot`, keeps the
+running kernel and NVIDIA userspace driver in sync until you reboot. `plex-server` uses `switch`.
 
 `apply-remote` targets the standalone Home Manager `vm`, not the nix-darwin Linux-builder VM.
 

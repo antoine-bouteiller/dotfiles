@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./activation.nix
     ./boot-pin.nix
     ./desktop.nix
     ./gaming.nix

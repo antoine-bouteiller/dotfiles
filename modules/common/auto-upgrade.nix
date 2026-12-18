@@ -181,7 +181,7 @@ in {
           dates = systemdCalendar;
           flake = "${flakePath}#${config.networking.hostName}";
           flags = ["-L"];
-          operation = lib.mkDefault "boot";
+          operation = config.local.nixos.activation;
           inherit (cfg) allowReboot;
         }
         // lib.optionalAttrs cfg.allowReboot {

@@ -13,6 +13,9 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     outputs:
       matrix: ${{ steps.hosts.outputs.matrix }}
     steps:
@@ -23,18 +26,25 @@ jobs:
           extra_nix_config: |
             extra-experimental-features = nix-command flakes
 
+      # A host whose output path already built and pushed from main or an
+      # updater PR has a `built-<hash>` cache marker; its job skips every step.
       - name: Collect hosts per system
         id: hosts
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -e
-          include='[]'
-          for entry in x86_64-linux:ubuntu-latest aarch64-darwin:macos-latest; do
-            system=${entry%%:*}
-            runner=${entry##*:}
-            hosts=$(nix eval --json ".#checks.$system" --apply 'builtins.attrNames' --no-write-lock-file)
-            include=$(jq -c --argjson hosts "$hosts" --arg system "$system" --arg runner "$runner" \
-              '. + [$hosts[] | {system: $system, runner: $runner, host: .}]' <<<"$include")
-          done
+          set -euo pipefail
+          paths=$(nix eval --json .#checks --no-write-lock-file --apply \
+            'c: builtins.mapAttrs (_: builtins.mapAttrs (_: d: d.outPath)) { inherit (c) x86_64-linux aarch64-darwin; }')
+          keys=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" \
+            --jq '.actions_caches[].key' | jq -Rsc 'split("\n")')
+          include=$(jq -c --argjson keys "$keys" \
+            --argjson runners '{"x86_64-linux":"ubuntu-latest","aarch64-darwin":"macos-latest"}' '
+            [to_entries[] | .key as $system | .value | to_entries[]
+              | ("built-" + (.value | ltrimstr("/nix/store/") | .[0:32])) as $key
+              | {system: $system, runner: $runners[$system], host: .key, key: $key,
+                 cached: ($key | IN($keys[]))}]' <<<"$paths")
+          jq -r '.[] | "\(.host) (\(.system)): \(if .cached then "unchanged, skipping" else "build" end)"' <<<"$include"
           echo "matrix={\"include\":$include}" >>"$GITHUB_OUTPUT"
 
   build:
@@ -54,20 +64,23 @@ jobs:
              github.base_ref == 'main') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !matrix.cached }}
 
       # The plex-server closure outstrips the ~14GB a GitHub Ubuntu runner leaves
       # free. Must run before Nix is installed: it hands the reclaimed space to /nix.
       - uses: wimpysworld/nothing-but-nix@687c797a730352432950c707ab493fcc951818d7 # v10
-        if: runner.os == 'Linux'
+        if: ${{ runner.os == 'Linux' && !matrix.cached }}
         with:
           hatchet-protocol: rampage
 
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        if: ${{ !matrix.cached }}
         with:
           extra_nix_config: |
             extra-experimental-features = nix-command flakes
 
       - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        if: ${{ !matrix.cached }}
         with:
           name: antoine-bouteiller
           authToken: ${{ env.CACHIX_PUSH == 'true' && secrets.CACHIX_AUTH_TOKEN || '' }}
@@ -76,7 +89,7 @@ jobs:
 
       - name: Discover binary repackages and snapshot the store
         id: cache-inputs
-        if: env.CACHIX_PUSH == 'true'
+        if: ${{ env.CACHIX_PUSH == 'true' && !matrix.cached }}
         run: |
           nix eval --json --impure --no-write-lock-file --expr '
             let
@@ -102,6 +115,7 @@ jobs:
 
       # Nix may migrate Lix's relative-input lock format; keep the source hash stable.
       - name: Build ${{ matrix.host }}
+        if: ${{ !matrix.cached }}
         run: nix build ".#checks.${{ matrix.system }}.${{ matrix.host }}" --no-link --print-build-logs --no-write-lock-file
 
       - name: Push cacheable outputs
@@ -114,3 +128,13 @@ jobs:
           if [ -s "$RUNNER_TEMP/cachix-paths" ]; then
             cachix push antoine-bouteiller < "$RUNNER_TEMP/cachix-paths"
           fi
+
+      - name: Write build marker
+        if: ${{ success() && steps.cache-inputs.outcome == 'success' }}
+        run: touch "$RUNNER_TEMP/built"
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ success() && steps.cache-inputs.outcome == 'success' }}
+        with:
+          path: ${{ runner.temp }}/built
+          key: ${{ matrix.key }}

@@ -147,11 +147,12 @@ in {
       "umbriel/noctalia/config.toml".source = (pkgs.formats.toml {}).generate "noctalia-umbriel.toml" (
         lib.recursiveUpdate config.programs.noctalia.settings {
           plugins.enabled = lib.remove "raycursive/niri-displays" config.programs.noctalia.settings.plugins.enabled ++ ["noctalia/umbriel-companion"];
-          bar.default.start = map (widget:
-            if widget == "niri-display"
-            then "umbriel-companion"
-            else widget)
-          config.programs.noctalia.settings.bar.default.start;
+          bar.default.start =
+            map (widget:
+              if widget == "niri-display"
+              then "umbriel-companion"
+              else widget)
+            config.programs.noctalia.settings.bar.default.start;
         }
         // {
           widget =

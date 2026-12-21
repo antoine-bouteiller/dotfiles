@@ -78,6 +78,7 @@
 
     xdg.configFile = {
       "nvim/lua/config/autocmds.lua".source = ./lazyvim/lua/config/autocmds.lua;
+      "nvim/lua/config/keymaps.lua".source = ./lazyvim/lua/config/keymaps.lua;
       "nvim/lua/config/lazy.lua".source = ./lazyvim/lua/config/lazy.lua;
       "nvim/lua/config/options.lua".source = ./lazyvim/lua/config/options.lua;
       "nvim/lua/config/remote_clipboard.lua".source = ./lazyvim/lua/config/remote_clipboard.lua;

@@ -137,6 +137,7 @@ in
                 else "gpt-6.2-sol";
               enabledModels = agentModels;
               sessionTitleModel = "azure/gpt-5.4-nano";
+              showHardwareCursor = true;
               subagents = {
                 allowedModels = agentModels;
                 modelNotes =

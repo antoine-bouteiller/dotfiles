@@ -192,6 +192,8 @@ in
         home.packages = [zalyWrapped];
 
         xdg.configFile."zaly/themes/${theme.id}.json".text = builtins.toJSON theme;
+        # User instructions, loaded in every session.
+        xdg.configFile."zaly/AGENTS.md".source = ./AGENTS.md;
 
         # zaly saves project trust decisions in config.json, so it must stay writable.
         # mcp is replaced, not merged, so servers removed from Nix disappear.

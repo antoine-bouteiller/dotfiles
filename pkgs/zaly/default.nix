@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bun,
   importNpmLock,
   makeWrapper,
   nodejs,
@@ -33,10 +34,11 @@ in
       rm -f node_modules/.package-lock.json
       mv node_modules $out/lib/zaly/node_modules
 
-      # The grep and find tools shell out to rg.
-      makeWrapper ${lib.getExe nodejs} $out/bin/zaly \
+      # Plugins from zaly-extensions need Bun APIs. The grep and find tools shell out to rg,
+      # and Bun installs pack dependencies.
+      makeWrapper ${lib.getExe bun} $out/bin/zaly \
         --add-flags $out/lib/zaly/node_modules/@zaly/cli/dist/zaly.mjs \
-        --suffix PATH : ${lib.makeBinPath [ripgrep]}
+        --suffix PATH : ${lib.makeBinPath [bun ripgrep]}
 
       runHook postInstall
     '';

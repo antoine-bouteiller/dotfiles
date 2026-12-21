@@ -126,6 +126,7 @@
       then "anthropic/claude-opus-5-5"
       else "azure/gpt-6.2-sol";
     reasoning = "high";
+    packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];
   };
   settingsFile = pkgs.writeText "zaly-config.json" (builtins.toJSON settings);
 in

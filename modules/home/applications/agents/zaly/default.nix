@@ -123,6 +123,22 @@
     diffDel.bg = mix colors.background colors.red 0.8;
   };
 
+  # zaly rejects unknown server keys, so agent-specific extras such as pi's exposure are dropped.
+  mcpServers = lib.optionalAttrs config.programs.mcp.enable (lib.mapAttrs (_: server:
+      if server.url or null != null
+      then {
+        type = "http";
+        inherit (server) url;
+        headers = server.headers or {};
+      }
+      else {
+        type = "stdio";
+        inherit (server) command;
+        args = server.args or [];
+        env = server.env or {};
+      })
+    config.programs.mcp.servers);
+
   settings = {
     ui.theme = theme.id;
     model =
@@ -131,6 +147,7 @@
       else "azure/gpt-6.2-sol";
     reasoning = "high";
     packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];
+    mcp = mcpServers;
   };
   settingsFile = pkgs.writeText "zaly-config.json" (builtins.toJSON settings);
 in
@@ -144,11 +161,12 @@ in
         xdg.configFile."zaly/themes/${theme.id}.json".text = builtins.toJSON theme;
 
         # zaly saves project trust decisions in config.json, so it must stay writable.
+        # mcp is replaced, not merged, so servers removed from Nix disappear.
         home.activation.zalyConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
           file=${lib.escapeShellArg "${config.xdg.configHome}/zaly/config.json"}
           mkdir -p "$(dirname "$file")"
           [ -s "$file" ] || echo '{}' > "$file"
-          merged=$(${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$file" ${settingsFile})
+          merged=$(${lib.getExe pkgs.jq} -s '.[0] * .[1] + {mcp: .[1].mcp}' "$file" ${settingsFile})
           printf '%s\n' "$merged" > "$file"
         '';
       };

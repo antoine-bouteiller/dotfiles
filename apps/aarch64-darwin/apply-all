@@ -57,7 +57,8 @@ def main [...targets: string] {
         $timeout = 0sec
       }
       let now = date now
-      if $drawn > 0 { print --no-newline $"\e[($drawn)A\e[J" }
+      # One synchronized write per frame: separate prints let the terminal render the erased block.
+      mut out = [$"\e[?2026h" (if $drawn > 0 { $"\e[($drawn)A\e[J" } else { '' })]
       for message in $messages {
         if 'pgid' in $message {
           $pgids = $pgids | append $message.pgid
@@ -74,7 +75,7 @@ def main [...targets: string] {
           $steps = $steps | upsert $message.label $step
           if $step == 'Preparing Nix daemon' { $copied = $copied | append $message.label }
         }
-        print $"(ansi dark_gray)($message.label | fill --width $width) │(ansi reset) ($message.line)"
+        $out = $out | append $"(ansi dark_gray)($message.label | fill --width $width) │(ansi reset) ($message.line)\n"
       }
       # apply-remote copies unrooted local store paths until it reaches 'Preparing Nix daemon'.
       let settled = $codes | columns | append $copied
@@ -84,7 +85,7 @@ def main [...targets: string] {
       }
       let frame = $frames | get ((($now - $start) // 80ms) mod ($frames | length))
       let room = [((term size).columns - $width - 13) 10] | math max
-      print $"(ansi dark_gray)┏━━━(ansi reset) Hosts"
+      $out = $out | append $"(ansi dark_gray)┏━━━(ansi reset) Hosts\n"
       for it in ($rows | enumerate) {
         let row = $it.item
         let gutter = if $it.index == ($rows | length) - 1 { '┗━' } else { '┃ ' }
@@ -98,8 +99,9 @@ def main [...targets: string] {
           0 => $"(ansi green)✔(ansi reset) ($label)  done in ($elapsed)"
           _ => $"(ansi red)✘(ansi reset) ($label)  failed after ($elapsed)"
         }
-        print $"(ansi dark_gray)($gutter)(ansi reset) ($status)"
+        $out = $out | append $"(ansi dark_gray)($gutter)(ansi reset) ($status)\n"
       }
+      print --no-newline ($out | append "\e[?2026l" | str join)
       $drawn = ($rows | length) + 1
       false
     } catch {|err| if ($err.msg =~ 'interrupt') { true } else { error make $err } }

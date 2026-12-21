@@ -162,6 +162,7 @@ in
               defaultThinkingLevel = "high";
               compaction.enabled = true;
               tuiMode = "fullscreen";
+              fullscreenExitOutput = "resume-hint";
               warnings = {
                 anthropicExtraUsage = false;
               };

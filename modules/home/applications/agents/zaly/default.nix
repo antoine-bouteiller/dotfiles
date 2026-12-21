@@ -143,7 +143,14 @@
     config.programs.mcp.servers);
 
   settings = {
-    ui.theme = theme.id;
+    ui = {
+      theme = theme.id;
+      # Footer widgets from the zaly-extensions status_panel plugin; `*` keeps other plugins' widgets.
+      footer = {
+        left = ["spinner status" "scroll" "ctx_bar" "*"];
+        right = ["task_timer" "turn_metrics" "model reasoning"];
+      };
+    };
     model =
       if agents.claude-code.enable
       then "anthropic/claude-opus-5-5"

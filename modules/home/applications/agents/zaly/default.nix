@@ -156,6 +156,12 @@
       then "anthropic/claude-opus-5-5"
       else "azure/gpt-6.2-sol";
     reasoning = "high";
+    # Under the Kitty keyboard protocol, Option arrives as alt and Cmd as meta. Each entry
+    # replaces the action's default keys (ctrl-w and ctrl-y).
+    keymap = {
+      "input.deleteWordBack" = "alt-backspace";
+      "app.copy" = "meta-c";
+    };
     # Default tools minus web search, which has no provider key configured.
     tools = ["-search"];
     packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];

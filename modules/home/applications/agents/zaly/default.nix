@@ -60,6 +60,10 @@
       | ${lib.getExe pkgs.jq} --slurpfile providers ${providersFile} \
         '$providers[0] * {azure: {baseUrl: "\(.AZURE_OPENAI_BASE_URL)/v1", apiKey: .AZURE_OPENAI_API_KEY}}' >"$tmp"
     mv "$tmp" "$models"
+    for f in ${lib.escapeShellArgs agents.secretFiles}; do
+      exports=$(${lib.getExe pkgs.yq-go} -o json . "$f" | ${lib.getExe pkgs.jq} -r 'to_entries[] | "export \(.key)=\(.value | @sh)"')
+      eval "$exports"
+    done
     exec ${lib.getExe package} "$@"
   '';
 

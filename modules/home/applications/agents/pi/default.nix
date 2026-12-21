@@ -22,7 +22,7 @@
     if agents.secretFile != null
     then agents.secretFile
     else config.sops.secrets.agent.path;
-  secretFiles = [agentSecretFile] ++ agents.pi.secretFiles;
+  secretFiles = [agentSecretFile] ++ agents.secretFiles;
 
   # Exec'ing pi, rather than nesting it under another command, keeps pi as the terminal's
   # foreground process, which Rex uses to identify the pane. Earlier files take precedence.
@@ -115,12 +115,6 @@ in
       type = lib.types.attrsOf lib.types.str;
       default = {};
       description = "Default environment variables for pi; existing non-empty values take precedence.";
-    };
-
-    options.secretFiles = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-      description = "Additional decrypted YAML files loaded into pi's environment; secrets/agent.yaml wins on conflicts.";
     };
 
     config = _:

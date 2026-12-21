@@ -25,6 +25,12 @@ in
       description = "secrets/agent.yaml decrypted by the system; null decrypts it with Home Manager's sops-nix.";
     };
 
+    options.secretFiles = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Additional decrypted YAML files loaded into pi's and zaly's environment.";
+    };
+
     # Shared across every agent CLI: MCP integration, util packages and the skill tree.
     config = {cfg}: {
       sops.secrets.agent = lib.mkIf (cfg.secretFile == null) {

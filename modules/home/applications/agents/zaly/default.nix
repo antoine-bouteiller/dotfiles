@@ -156,6 +156,7 @@
       then "anthropic/claude-opus-5-5"
       else "azure/gpt-6.2-sol";
     reasoning = "high";
+    compaction.backgroundThreshold = 0.6;
     # Under the Kitty keyboard protocol, Option arrives as alt and Cmd as meta. Each entry
     # replaces the action's default keys (ctrl-w and ctrl-y).
     keymap = {

@@ -7,6 +7,7 @@
   ...
 } @ args: let
   agents = config.local.home-manager.agents;
+  inherit (config.local.home-manager) sourcePath;
   package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zaly;
 
   secretFile =
@@ -152,6 +153,15 @@
     tools = ["-search"];
     packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];
     mcp = mcpServers;
+    permissions = {
+      # Allow every network destination for fetch and sandboxed Bash without prompting.
+      network.allow = ["*"];
+      # Reads are already allowed everywhere; grant writes to the workspace, ~/.local and this
+      # checkout. A store copy (standalone vm) is read-only, so it is left out.
+      write.allow =
+        ["~/Workspace" "~/.local"]
+        ++ lib.optional (!lib.hasPrefix builtins.storeDir sourcePath) sourcePath;
+    };
   };
   settingsFile = pkgs.writeText "zaly-config.json" (builtins.toJSON settings);
 in

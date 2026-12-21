@@ -60,6 +60,9 @@ in {
         # Claude
         ".claude/settings.local.json"
         ".plan/"
+
+        # Zaly
+        ".zaly/"
       ];
       lfs = {
         enable = true;

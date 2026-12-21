@@ -1,0 +1,13 @@
+{
+  "$schema": "https://zaly.dev/schemas/config.schema.json",
+  "permissions": {
+    "network": {
+      "allow": [
+        "mcp.slack.com:443",
+        "mcp.figma.com:443",
+        "api.figma.com:443",
+        "mcp-server.ai-service.pelico.best:443"
+      ]
+    }
+  }
+}

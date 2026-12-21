@@ -164,7 +164,10 @@
     };
     # Default tools minus web search, which has no provider key configured.
     tools = ["-search"];
-    packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];
+    packs = [
+      "https://github.com/antoine-bouteiller/zaly-extensions"
+      "https://github.com/antoine-bouteiller/skills"
+    ];
     mcp = mcpServers;
     permissions = {
       # Allow every network destination for fetch and sandboxed Bash without prompting.

@@ -19,9 +19,9 @@
     ++ [quickModel];
 
   agentSecretFile =
-    if agents.pi.agentSecretFile != null
-    then agents.pi.agentSecretFile
-    else config.sops.secrets.pi-agent.path;
+    if agents.secretFile != null
+    then agents.secretFile
+    else config.sops.secrets.agent.path;
   secretFiles = [agentSecretFile] ++ agents.pi.secretFiles;
 
   # Exec'ing pi, rather than nesting it under another command, keeps pi as the terminal's
@@ -117,12 +117,6 @@ in
       description = "Default environment variables for pi; existing non-empty values take precedence.";
     };
 
-    options.agentSecretFile = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = "secrets/agent.yaml decrypted by the system; null decrypts it with Home Manager's sops-nix.";
-    };
-
     options.secretFiles = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [];
@@ -132,12 +126,6 @@ in
     config = _:
       lib.mkIf agents.enable (lib.mkMerge [
         {
-          sops.secrets.pi-agent = lib.mkIf (agents.pi.agentSecretFile == null) {
-            sopsFile = inputs.self + "/secrets/agent.yaml";
-            key = "";
-            format = "yaml";
-          };
-
           programs.pi-coding-agent = {
             enable = true;
             package = piWrapped;

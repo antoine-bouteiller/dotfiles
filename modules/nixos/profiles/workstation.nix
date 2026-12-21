@@ -17,7 +17,7 @@ in
 
       # Decrypted by the system's host key; users have no age key here.
       sops = {
-        secrets.pi-agent = {
+        secrets.agent = {
           sopsFile = inputs.self + "/secrets/agent.yaml";
           key = "";
           format = "yaml";
@@ -28,7 +28,7 @@ in
       home-manager.sharedModules = [
         {
           local.home-manager.workstation.enable = lib.mkDefault true;
-          local.home-manager.agents.pi.agentSecretFile = config.sops.secrets.pi-agent.path;
+          local.home-manager.agents.secretFile = config.sops.secrets.agent.path;
         }
       ];
 

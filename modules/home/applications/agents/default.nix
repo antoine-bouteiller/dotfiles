@@ -16,10 +16,22 @@ in
       inputs.spec-viewer.homeManagerModules.default
     ];
 
-    # claude-code.enable and pi.enable are declared by the sub-modules that own them.
+    # claude-code.enable, pi.enable are declared by the sub-modules that own them.
+
+    options.secretFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "secrets/agent.yaml decrypted by the system; null decrypts it with Home Manager's sops-nix.";
+    };
 
     # Shared across every agent CLI: MCP integration, util packages and the skill tree.
     config = {cfg}: {
+      sops.secrets.agent = lib.mkIf (cfg.secretFile == null) {
+        sopsFile = inputs.self + "/secrets/agent.yaml";
+        key = "";
+        format = "yaml";
+      };
+
       programs.mcp.enable = lib.mkDefault (config.programs.mcp.servers != {});
 
       programs.spec-viewer.enable = lib.mkDefault true;

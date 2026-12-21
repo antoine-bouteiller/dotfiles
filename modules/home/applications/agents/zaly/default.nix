@@ -148,6 +148,8 @@
       then "anthropic/claude-opus-5-5"
       else "azure/gpt-6.2-sol";
     reasoning = "high";
+    # Default tools minus web search, which has no provider key configured.
+    tools = ["-search"];
     packs = ["https://github.com/antoine-bouteiller/zaly-extensions"];
     mcp = mcpServers;
   };

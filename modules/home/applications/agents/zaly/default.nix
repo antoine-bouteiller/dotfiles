@@ -13,6 +13,7 @@
     if agents.secretFile != null
     then agents.secretFile
     else config.sops.secrets.agent.path;
+  secretFiles = [secretFile] ++ agents.secretFiles;
 
   providers =
     lib.optionalAttrs agents.claude-code.enable {
@@ -49,7 +50,8 @@
   providersFile = pkgs.writeText "zaly-models.json" (builtins.toJSON providers);
 
   # models.json expands neither baseUrl nor apiKey from the environment, so the Azure
-  # credentials are written into it at launch.
+  # credentials are written into it at launch. Every secret file is also exported, as for pi;
+  # earlier files take precedence.
   zalyWrapped = pkgs.writeShellScriptBin "zaly" ''
     set -euo pipefail
     umask 077
@@ -60,7 +62,7 @@
       | ${lib.getExe pkgs.jq} --slurpfile providers ${providersFile} \
         '$providers[0] * {azure: {baseUrl: "\(.AZURE_OPENAI_BASE_URL)/v1", apiKey: .AZURE_OPENAI_API_KEY}}' >"$tmp"
     mv "$tmp" "$models"
-    for f in ${lib.escapeShellArgs agents.secretFiles}; do
+    for f in ${lib.escapeShellArgs (lib.reverseList secretFiles)}; do
       exports=$(${lib.getExe pkgs.yq-go} -o json . "$f" | ${lib.getExe pkgs.jq} -r 'to_entries[] | "export \(.key)=\(.value | @sh)"')
       eval "$exports"
     done

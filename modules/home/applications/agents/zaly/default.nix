@@ -172,6 +172,8 @@
     permissions = {
       # Allow every network destination for fetch and sandboxed Bash without prompting.
       network.allow = ["*"];
+      # Run every MCP action (namespace.functionName) without prompting.
+      mcp.tools.allow = ["*"];
       # Reads are already allowed everywhere; grant writes to the workspace, ~/.local and this
       # checkout. A store copy (standalone vm) is read-only, so it is left out.
       write.allow =

@@ -1,0 +1,8 @@
+{
+  "name": "zaly-wrapper",
+  "version": "0.15.0",
+  "private": true,
+  "dependencies": {
+    "@zaly/cli": "0.15.0"
+  }
+}

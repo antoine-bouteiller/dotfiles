@@ -13,10 +13,11 @@ in
     imports = [
       ./claude-code
       ./pi
+      ./zaly
       inputs.spec-viewer.homeManagerModules.default
     ];
 
-    # claude-code.enable, pi.enable are declared by the sub-modules that own them.
+    # claude-code.enable, pi.enable and zaly.enable are declared by the sub-modules that own them.
 
     options.secretFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;

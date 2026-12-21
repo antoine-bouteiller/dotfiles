@@ -22,7 +22,7 @@
         };
     });
 in {
-  config = lib.mkIf (cfg.enable && cfg.pi.enable && cfg.claude-code.enable) (lib.mkMerge [
+  config = lib.mkIf (cfg.enable && (cfg.pi.enable || cfg.zaly.enable) && cfg.claude-code.enable) (lib.mkMerge [
     {
       home.packages = [package];
 

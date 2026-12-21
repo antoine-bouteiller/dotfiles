@@ -1,0 +1,150 @@
+{
+  mkModule,
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+} @ args: let
+  agents = config.local.home-manager.agents;
+  package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zaly;
+
+  secretFile =
+    if agents.secretFile != null
+    then agents.secretFile
+    else config.sops.secrets.agent.path;
+
+  providers =
+    lib.optionalAttrs agents.claude-code.enable {
+      anthropic = {
+        baseUrl = "http://127.0.0.1:3456/v1";
+        apiKey = "x";
+        # Meridian has no zaly adapter; pi's is the client-side tool loop zaly needs.
+        headers.x-meridian-agent = "pi";
+        quirks.sessionHeader = "x-session-affinity";
+      };
+    }
+    // {
+      azure = {
+        name = "Azure OpenAI";
+        api = "openai-responses";
+        quirks = {
+          responsesStore = false;
+          responsesInclude = ["reasoning.encrypted_content"];
+        };
+        models =
+          map (id: {
+            inherit id;
+            reasoning = true;
+            input = ["text" "image"];
+            contextSize = 1050000;
+            maxTokens = 128000;
+          }) [
+            "gpt-6.3-astra"
+            "gpt-6.2-sol"
+            "gpt-6-luna"
+          ];
+      };
+    };
+  providersFile = pkgs.writeText "zaly-models.json" (builtins.toJSON providers);
+
+  # models.json expands neither baseUrl nor apiKey from the environment, so the Azure
+  # credentials are written into it at launch.
+  zalyWrapped = pkgs.writeShellScriptBin "zaly" ''
+    set -euo pipefail
+    umask 077
+    models=${lib.escapeShellArg "${config.xdg.configHome}/zaly/models.json"}
+    mkdir -p "$(dirname "$models")"
+    tmp=$(mktemp "$models.XXXXXX")
+    ${lib.getExe pkgs.yq-go} -o json . ${lib.escapeShellArg secretFile} \
+      | ${lib.getExe pkgs.jq} --slurpfile providers ${providersFile} \
+        '$providers[0] * {azure: {baseUrl: "\(.AZURE_OPENAI_BASE_URL)/v1", apiKey: .AZURE_OPENAI_API_KEY}}' >"$tmp"
+    mv "$tmp" "$models"
+    exec ${lib.getExe package} "$@"
+  '';
+
+  palette = import ../../../../../lib/palette.nix {inherit lib;};
+  inherit (palette) colors mix;
+  # Slots zaly derives from these (headings, menus, diff gutters) keep its defaults.
+  theme = {
+    id = "dotfiles";
+    name = "Dotfiles";
+    bg = colors.background;
+    fg = colors.text;
+    primary = colors.magenta;
+    accent = colors.blue;
+    muted = colors.textMuted;
+    quiet = {
+      fg = colors.textDim;
+      italic = true;
+    };
+    comment = {
+      fg = colors.textFaint;
+      italic = true;
+    };
+    delim = colors.textSubtle;
+    ui = {
+      bg = colors.backgroundDim;
+      fg = colors.text;
+    };
+    highlight = {
+      bg = colors.surface;
+      fg = colors.text;
+    };
+    selection.bg = colors.surfaceRaised;
+    divider = colors.surfaceHover;
+    border = colors.surfaceHover;
+    borderTitle = {
+      bold = true;
+      fg = colors.periwinkle;
+    };
+    code.bg = colors.backgroundDim;
+    success = colors.green;
+    info = colors.cyan;
+    warn = colors.yellow;
+    error = colors.red;
+    syntaxBoolean = colors.orange;
+    syntaxConstant = colors.pink;
+    syntaxField = colors.rose;
+    syntaxFunction = colors.blue;
+    syntaxNumber = colors.orange;
+    syntaxSpecial = colors.cyan;
+    syntaxString = colors.green;
+    mdCode = {
+      bg = colors.surface;
+      fg = colors.orange;
+    };
+    mdListBullet = colors.magenta;
+    diffAdd.bg = mix colors.background colors.green 0.8;
+    diffDel.bg = mix colors.background colors.red 0.8;
+  };
+
+  settings = {
+    ui.theme = theme.id;
+    model =
+      if agents.claude-code.enable
+      then "anthropic/claude-opus-5-5"
+      else "azure/gpt-6.2-sol";
+    reasoning = "high";
+  };
+  settingsFile = pkgs.writeText "zaly-config.json" (builtins.toJSON settings);
+in
+  mkModule args "local.home-manager.agents.zaly" {
+    description = "zaly coding agent";
+
+    config = _:
+      lib.mkIf agents.enable {
+        home.packages = [zalyWrapped];
+
+        xdg.configFile."zaly/themes/${theme.id}.json".text = builtins.toJSON theme;
+
+        # zaly saves project trust decisions in config.json, so it must stay writable.
+        home.activation.zalyConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
+          file=${lib.escapeShellArg "${config.xdg.configHome}/zaly/config.json"}
+          mkdir -p "$(dirname "$file")"
+          [ -s "$file" ] || echo '{}' > "$file"
+          merged=$(${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$file" ${settingsFile})
+          printf '%s\n' "$merged" > "$file"
+        '';
+      };
+  }

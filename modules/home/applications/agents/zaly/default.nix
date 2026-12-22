@@ -16,6 +16,14 @@
     else config.sops.secrets.agent.path;
   secretFiles = [secretFile] ++ agents.secretFiles;
 
+  models = import ../models.nix {
+    inherit lib;
+    claudeCode = agents.claude-code.enable;
+  };
+  providerModels = provider:
+    map (lib.removePrefix "${provider}/") (lib.filter (lib.hasPrefix "${provider}/") models.enabled);
+
+  # replaceModels hides the rest of the bundled catalog from the model picker.
   providers =
     lib.optionalAttrs agents.claude-code.enable {
       anthropic = {
@@ -24,9 +32,30 @@
         # Meridian has no zaly adapter; pi's is the client-side tool loop zaly needs.
         headers.x-meridian-agent = "pi";
         quirks.sessionHeader = "x-session-affinity";
+        replaceModels = true;
+        models =
+          map (id: {
+            inherit id;
+            reasoning = true;
+            reasoning_options = [
+              {
+                type = "effort";
+                values = ["low" "medium" "high" "xhigh" "max"];
+              }
+            ];
+            input = ["text" "image" "pdf"];
+            contextSize = 1000000;
+            maxTokens = 128000;
+          })
+          (providerModels "anthropic");
       };
     }
     // {
+      # The secrets export an OpenRouter key, which would otherwise list its whole catalog.
+      openrouter = {
+        replaceModels = true;
+        models = [];
+      };
       azure = {
         name = "Azure OpenAI";
         api = "openai-responses";
@@ -41,11 +70,8 @@
             input = ["text" "image"];
             contextSize = 1050000;
             maxTokens = 128000;
-          }) [
-            "gpt-6.3-astra"
-            "gpt-6.2-sol"
-            "gpt-6-luna"
-          ];
+          })
+          (providerModels "azure");
       };
     };
   providersFile = pkgs.writeText "zaly-models.json" (builtins.toJSON providers);
@@ -151,10 +177,7 @@
         right = ["task_timer" "turn_metrics" "model reasoning"];
       };
     };
-    model =
-      if agents.claude-code.enable
-      then "anthropic/claude-opus-5-5"
-      else "azure/gpt-6.2-sol";
+    model = models.default;
     reasoning = "high";
     compaction.backgroundThreshold = 0.6;
     # Under the Kitty keyboard protocol, Option arrives as alt and Cmd as meta. Each entry

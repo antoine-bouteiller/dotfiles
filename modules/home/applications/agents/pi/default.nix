@@ -9,14 +9,13 @@
 } @ args: let
   agents = config.local.home-manager.agents;
   customPkgs = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-  quickModel =
-    if agents.claude-code.enable
-    then "anthropic/claude-sonnet-5-5"
-    else "azure/gpt-6-luna";
-  agentModels =
-    ["azure/gpt-6.3-astra" "azure/gpt-6.2-sol"]
-    ++ lib.optional agents.claude-code.enable "anthropic/claude-opus-5-5"
-    ++ [quickModel];
+  models = import ../models.nix {
+    inherit lib;
+    claudeCode = agents.claude-code.enable;
+  };
+  quickModel = models.quick;
+  agentModels = models.enabled;
+  defaultModel = lib.splitString "/" models.default;
 
   agentSecretFile =
     if agents.secretFile != null
@@ -127,14 +126,8 @@ in
             settings = {
               lastChangelogVersion = customPkgs.pi.version;
               theme = theme.name;
-              defaultProvider =
-                if agents.claude-code.enable
-                then "anthropic"
-                else "azure";
-              defaultModel =
-                if agents.claude-code.enable
-                then "claude-opus-5-5"
-                else "gpt-6.2-sol";
+              defaultProvider = lib.head defaultModel;
+              defaultModel = lib.last defaultModel;
               enabledModels = agentModels;
               sessionTitleModel = "azure/gpt-5.4-nano";
               showHardwareCursor = true;
@@ -147,7 +140,7 @@ in
                     ${quickModel} = "default for routine scouting, research, context gathering, bounded implementation, and lightweight reviews of GPT-produced work; use low thinking for straightforward tasks; escalate to azure/gpt-6.2-sol for unresolved ambiguity or cross-cutting reasoning";
                   }
                   // lib.optionalAttrs agents.claude-code.enable {
-                    "anthropic/claude-opus-5-5" = "deep review of GPT-produced work; independent second opinions on difficult design/architecture or debugging";
+                    "anthropic/claude-opus-5-6" = "deep review of GPT-produced work; independent second opinions on difficult design/architecture or debugging";
                   };
               };
               packages = [

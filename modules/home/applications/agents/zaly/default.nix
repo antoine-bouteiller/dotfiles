@@ -20,6 +20,14 @@
     inherit lib;
     claudeCode = agents.claude-code.enable;
   };
+  # The footer and model picker show these instead of the provider/model id.
+  modelNames = {
+    "claude-opus-5-6" = "Claude Opus 5.6";
+    "claude-sonnet-5-6" = "Claude Sonnet 5.6";
+    "gpt-6.3-astra" = "GPT-6.3 Astra";
+    "gpt-6.2-sol" = "GPT-6.2 Sol";
+    "gpt-6-luna" = "GPT-6 Luna";
+  };
   providerModels = provider:
     map (lib.removePrefix "${provider}/") (lib.filter (lib.hasPrefix "${provider}/") models.enabled);
 
@@ -36,6 +44,7 @@
         models =
           map (id: {
             inherit id;
+            name = modelNames.${id};
             reasoning = true;
             reasoning_options = [
               {
@@ -66,6 +75,7 @@
         models =
           map (id: {
             inherit id;
+            name = modelNames.${id};
             reasoning = true;
             input = ["text" "image"];
             contextSize = 1050000;
@@ -174,7 +184,7 @@
       # Footer widgets from the zaly-extensions status_panel plugin; `*` keeps other plugins' widgets.
       footer = {
         left = ["spinner status" "scroll" "ctx_bar" "*"];
-        right = ["task_timer" "turn_metrics" "model reasoning"];
+        right = ["task_timer" "turn_metrics" "model_info"];
       };
     };
     model = models.default;

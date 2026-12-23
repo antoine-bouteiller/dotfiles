@@ -109,9 +109,13 @@ in {
 
       # Browsers
       # Brew swaps the bundle under the running browser, which breaks it until relaunch.
-      # Helium's own updater keeps the old version loaded and relaunches cleanly.
+      # Leave upgrades to each browser's own updater.
       {
         name = "helium-browser";
+        greedy = false;
+      }
+      {
+        name = "ardia-browser/tap/ardia";
         greedy = false;
       }
 

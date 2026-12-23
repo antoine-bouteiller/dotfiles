@@ -89,7 +89,7 @@ in {
         persistent-apps = [
           "/Applications/Slack.app/"
           "/Applications/Rex.app/"
-          "/Applications/Helium.app/"
+          "/Applications/Ardia.app/"
           "/Applications/Telegram.app/"
         ];
       };

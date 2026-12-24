@@ -4,6 +4,8 @@
   pkgs,
   ...
 }: {
+  home.packages = [pkgs.cloudflared];
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;

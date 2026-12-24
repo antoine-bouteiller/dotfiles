@@ -22,8 +22,9 @@ in
             additionalPaths = lib.optionals config.local.home-manager.desktop.enable ["${customPkgs.sudo-dialog}/bin"];
           };
           enableMcpIntegration = true;
-          context = ./CLAUDE.md;
+          context = builtins.readFile ./CLAUDE.md + lib.optionalString (agents.extraContext != "") "\n${agents.extraContext}";
           settings = {
+            inherit (agents) env;
             permissions = {
               deny = [
                 "DesignSync"

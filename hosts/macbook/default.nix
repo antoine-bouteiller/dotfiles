@@ -23,12 +23,10 @@ in {
 
   environment.variables = {
     NODE_OPTIONS = "--max-old-space-size=4096";
-    AGENT_BROWSER_EXECUTABLE_PATH = "/Applications/Helium.app/Contents/MacOS/Helium";
   };
 
   environment.systemPackages = with pkgs; [
     # CLI
-    agent-browser
     sonarqube-cli
     glab
     yamllint

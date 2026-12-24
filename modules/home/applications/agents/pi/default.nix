@@ -27,7 +27,7 @@
   # foreground process, which Rex uses to identify the pane. Earlier files take precedence.
   piWrapped = pkgs.writeShellScriptBin "pi" ''
     set -o pipefail
-    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: ''export ${name}=''${${name}:-${lib.escapeShellArg value}}'') agents.pi.env)}
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: ''export ${name}=''${${name}:-${lib.escapeShellArg value}}'') (agents.env // agents.pi.env))}
     for f in ${lib.escapeShellArgs (lib.reverseList secretFiles)}; do
       exports=$(${lib.getExe pkgs.yq-go} -o json . "$f" | ${lib.getExe pkgs.jq} -r 'to_entries[] | "export \(.key)=\(.value | @sh)"') || exit
       eval "$exports"
@@ -122,7 +122,7 @@ in
           programs.pi-coding-agent = {
             enable = true;
             package = piWrapped;
-            context = ./AGENTS.md;
+            context = builtins.readFile ./AGENTS.md + lib.optionalString (agents.extraContext != "") "\n${agents.extraContext}";
             settings = {
               lastChangelogVersion = customPkgs.pi.version;
               theme = theme.name;

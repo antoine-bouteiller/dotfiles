@@ -43,7 +43,8 @@ Secrets via sops-nix. Entry point: `flake.nix`.
 ## Ownership
 
 - Integrated Home Manager imports `hosts/<name>/home.nix` for `host.user`, shares `modules/home`, disables the release check, and forwards special args; `hosts/base-nixos.nix` owns the normal Linux user, while standalone `vm` imports its home directly with explicit identity.
-- Agent modules and assets live in `modules/home/applications/agents/{claude-code,pi,skills}`. Agent context, settings, hooks, and external skills come from the Nix store; first-party skills live in the `antoine-bouteiller/skills` repo, loaded as a Pi package and a Claude Code plugin.
+- Agent modules and assets live in `modules/home/applications/agents/{browser,claude-code,pi,zaly}`. Agent context, settings, and hooks come from the Nix store; `agents.extraContext` is appended to every agent's instructions; first-party skills live in the `antoine-bouteiller/skills` repo, loaded as a Pi package and a Claude Code plugin.
+- `local.home-manager.agents.browser` picks the agents' browser CLI: `ardia` (macOS app; a wrapper of the same name starts the agents' instance when `ARDIA_DATA_DIR`, set through `agents.env`, points at it) or `playwright` (`playwright-cli` with the headless Chromium from nixpkgs). Both start a browser separate from the user's on demand. Ardia installs and updates its own CLI and skill.
 - `local.home-manager.sourcePath` is the runtime path for Pi secrets, Zed files, and zsh; integrated homes default to `flakePath`, while `vm` uses `${inputs.self}` for checkout-free remote deployment.
 - `privateConfig` is a flake input whose `nixpkgs` follows the root. The tracked `private-config/`
   fixture exports empty `darwinModules.default`, `homeModules.default`, and `hosts`; `.private/` is an independent ignored

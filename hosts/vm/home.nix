@@ -20,7 +20,10 @@
       enable = true;
       server.enable = true;
     };
-    agents.claude-code.enable = true;
+    agents = {
+      claude-code.enable = true;
+      browser = "playwright";
+    };
   };
 
   # The age key exists only while apply-remote activates, which writes it here and
@@ -45,7 +48,6 @@
     packages = with pkgs; [
       bat
       yamllint
-      agent-browser
       sonarqube-cli
       glab
       alsa-lib # libasound.so.2
@@ -54,7 +56,6 @@
     sessionVariables = {
       # mise-managed JDKs read this; low enough that several concurrent JVMs fit in RAM.
       JAVA_TOOL_OPTIONS = "-XX:MaxRAMPercentage=25";
-      AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.helium;
     };
   };
 

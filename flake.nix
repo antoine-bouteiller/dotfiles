@@ -42,11 +42,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    # External Claude Code skills, pinned as non-flake sources.
-    agent-browser-skill = {
-      url = "github:vercel-labs/agent-browser";
-      flake = false;
-    };
     # Public fixture; local apply overrides it with the .private flake.
     privateConfig = {
       url = "path:./private-config";

@@ -8,6 +8,7 @@ in {
   local.home-manager.workstation.enable = true;
   local.home-manager.agents.claude-code.enable = true;
   local.home-manager.agents.zaly.enable = true;
+  local.home-manager.agents.browser = "ardia";
   local.home-manager.ai-usagebar.enable = true;
 
   home = {

@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "agent-browser-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797741788,
-        "narHash": "sha256-yn5SlloLG5jkklWIHc5tiipRsye3RayFo742Gd7A/Zg=",
-        "owner": "vercel-labs",
-        "repo": "agent-browser",
-        "rev": "bd5d91b1a0c56ea784a2198fb2e55b228d1c2559",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "agent-browser",
-        "type": "github"
-      }
-    },
     "armadarr": {
       "inputs": {
         "git-hooks": "git-hooks",
@@ -473,7 +457,6 @@
     },
     "root": {
       "inputs": {
-        "agent-browser-skill": "agent-browser-skill",
         "armadarr": "armadarr",
         "darwin": "darwin",
         "home-manager": "home-manager",

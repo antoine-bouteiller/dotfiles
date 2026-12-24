@@ -92,6 +92,7 @@
   zalyWrapped = pkgs.writeShellScriptBin "zaly" ''
     set -euo pipefail
     umask 077
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}") agents.env)}
     models=${lib.escapeShellArg "${config.xdg.configHome}/zaly/models.json"}
     mkdir -p "$(dirname "$models")"
     tmp=$(mktemp "$models.XXXXXX")
@@ -226,7 +227,7 @@ in
 
         xdg.configFile."zaly/themes/${theme.id}.json".text = builtins.toJSON theme;
         # User instructions, loaded in every session.
-        xdg.configFile."zaly/AGENTS.md".source = ./AGENTS.md;
+        xdg.configFile."zaly/AGENTS.md".text = builtins.readFile ./AGENTS.md + lib.optionalString (agents.extraContext != "") "\n${agents.extraContext}";
 
         # zaly saves project trust decisions in config.json, so it must stay writable.
         # mcp is replaced, not merged, so servers removed from Nix disappear.

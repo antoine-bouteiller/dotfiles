@@ -118,6 +118,7 @@
           caddy-with-plugins = pkgs.callPackage ./pkgs/caddy-with-plugins {};
           fff-mcp = pkgs.callPackage ./pkgs/fff-mcp {};
           pi = pkgs.callPackage ./pkgs/pi {};
+          playwright-cli = pkgs.callPackage ./pkgs/playwright-cli {};
           zaly = pkgs.callPackage ./pkgs/zaly {inherit (self.packages.${system}) bun;};
           ai-usagebar = pkgs.callPackage ./pkgs/ai-usagebar {};
           sudo-dialog = pkgs.callPackage ./pkgs/sudo-dialog.nix {};

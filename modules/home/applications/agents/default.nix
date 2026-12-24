@@ -57,7 +57,6 @@ mkModule args "local.home-manager.agents" {
 
     home.packages = with pkgs; [
       # Utils
-      rtk
       vtsls
     ];
   };

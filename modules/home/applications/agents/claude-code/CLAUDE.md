@@ -63,18 +63,6 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
-## 5. RTK — Rust Token Killer
-
-RTK optimizes terminal outputs to save tokens. Standard commands (e.g. `git status`) are automatically hooked — just run them normally.
-
-### Bypassing RTK
-
-If an output is truncated by the hook and you need the raw, unfiltered information, use the proxy:
-
-```bash
-rtk proxy <cmd>       # Execute raw command without filtering (for debugging)
-```
-
 ## Responses
 
 Write for a senior engineer who reads the diff. Communicate the outcome, not the journey.

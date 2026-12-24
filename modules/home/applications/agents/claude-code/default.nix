@@ -60,10 +60,6 @@ in
                   hooks = [
                     {
                       type = "command";
-                      command = "rtk hook claude";
-                    }
-                    {
-                      type = "command";
                       command = "${hooksDir}/validate-no-ai-trailer.sh";
                       timeout = 5;
                     }

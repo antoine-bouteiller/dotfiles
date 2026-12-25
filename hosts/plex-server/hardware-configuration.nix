@@ -26,7 +26,10 @@ in {
   ];
   boot.extraModulePackages = [];
   boot.kernelParams = [
-    "reboot=pci"
+    # A cold PCI reset power-cycles the board, which is suspected of hanging reboots.
+    "reboot=pci,warm"
+    # Keeps the last kernel messages in pstore, past the point where journald stops.
+    "printk.always_kmsg_dump=1"
     "ipv6.disable=1"
   ];
 

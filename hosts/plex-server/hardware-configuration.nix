@@ -30,6 +30,8 @@ in {
     "reboot=pci,warm"
     # Keeps the last kernel messages in pstore, past the point where journald stops.
     "printk.always_kmsg_dump=1"
+    # Lets the reboot watchdog reset the board if the kernel hangs while restarting.
+    "watchdog.stop_on_reboot=0"
     "ipv6.disable=1"
   ];
 

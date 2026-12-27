@@ -39,7 +39,7 @@
     # Proton VPN WireGuard tunnel. Owns the network namespace shared below.
     gluetun = {
       # renovate: datasource=docker depName=qmcgaw/gluetun
-      image = "docker.io/qmcgaw/gluetun@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027"; # v3.41.3
+      image = "docker.io/qmcgaw/gluetun@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6"; # v3.41.4
       autoStart = true;
       environment = {
         VPN_SERVICE_PROVIDER = "protonvpn";

@@ -1,21 +1,21 @@
 {
-  "version": "1.64.0",
+  "version": "1.64.1",
   "platforms": {
     "x86_64-linux": {
-      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.0/ai-usagebar-linux-x86_64.tar.gz",
-      "hash": "sha256-WcQ0l+IZcdi3d/fuwGjsgDhVWumdjNzdU3eAWZS1Zlw="
+      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.1/ai-usagebar-linux-x86_64.tar.gz",
+      "hash": "sha256-0lY/XkHHG7tVHgnfMvW0m8F0GO3n34lpDquK2EaYKy8="
     },
     "aarch64-linux": {
-      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.0/ai-usagebar-linux-aarch64.tar.gz",
-      "hash": "sha256-XkpuOaIDP7uKGLKANzYRg4wTabMuTvfzhKehUIA3zQU="
+      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.1/ai-usagebar-linux-aarch64.tar.gz",
+      "hash": "sha256-Tdup3XhlrHaQgLWdI8XohH0WbPozGmVdJLxyBq/AvNY="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.0/ai-usagebar-macos-x86_64.tar.gz",
-      "hash": "sha256-iqy7X1vmPOVDGcwkpIhM3nkVlu1minjOCWObAhfkf8Q="
+      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.1/ai-usagebar-macos-x86_64.tar.gz",
+      "hash": "sha256-9+hNh7d81un7REik9S+ngoAI3d3H8JVKmk3LEuhO21s="
     },
     "aarch64-darwin": {
-      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.0/ai-usagebar-macos-aarch64.tar.gz",
-      "hash": "sha256-7m3ijxK5/IhW6qBkTTdd/zFYTPFxqkoP+mj6G8HMHEo="
+      "url": "https://github.com/akitaonrails/ai-usagebar/releases/download/v1.64.1/ai-usagebar-macos-aarch64.tar.gz",
+      "hash": "sha256-FImmcusgu98qfk8Kwt1NXz8J+vRklBmwgvdZxtLssNs="
     }
   }
 }
